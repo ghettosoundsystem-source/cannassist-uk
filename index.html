@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>CannAssist UK — Medical Terpene & Strain Journal</title>
   <meta name="theme-color" content="#0A382D" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="CannAssist UK" />
@@ -157,4 +158,645 @@
     /* Terpene Bars */
     .bar-row { margin-bottom: 10px; }
     .bar-label { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px; }
-    .bar-track { background: var(--bg-input); height: 10px; border-radius: 99
+    .bar-track { background: var(--bg-input); height: 10px; border-radius: 999px; overflow: hidden; }
+    .bar-fill { background: linear-gradient(90deg, #B89328, var(--gold)); height: 100%; border-radius: 999px; }
+
+    /* Calendar */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; }
+    .cal-day-name { text-align: center; font-size: 0.72rem; color: var(--gold); padding: 4px 0; }
+    .cal-cell {
+      background: var(--bg-surface); border: 1px solid var(--gold-dim);
+      border-radius: 8px; min-height: 56px; padding: 4px; font-size: 0.74rem;
+    }
+    .cal-cell.empty { background: transparent; border: none; }
+    .cal-dot {
+      display: block; width: 100%; font-size: 0.65rem; margin-top: 2px;
+      padding: 1px 3px; border-radius: 4px; background: rgba(212,175,55,0.2);
+      color: var(--gold-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* Chat */
+    .chat-box {
+      background: var(--bg-input); border: 1px solid var(--gold-dim);
+      border-radius: var(--radius); padding: 12px; max-height: 360px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px;
+    }
+    .chat-msg {
+      background: var(--bg-surface); border-left: 3px solid var(--gold);
+      padding: 9px 11px; border-radius: 8px;
+    }
+    .chat-meta { font-size: 0.72rem; color: var(--gold-soft); margin-bottom: 3px; display: flex; justify-content: space-between; }
+
+    /* Disclaimer */
+    .disclaimer {
+      font-size: 0.74rem; color: var(--text-muted);
+      border: 1px dashed var(--gold-dim); border-radius: 10px;
+      padding: 9px 12px; margin-bottom: 14px; background: rgba(5,26,21,0.5);
+    }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(10, 56, 45, 0.98); border-top: 1px solid var(--gold-dim);
+      display: flex; justify-content: space-around; padding: 6px 4px;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--text-muted);
+      font-size: 0.68rem; display: flex; flex-direction: column; align-items: center;
+      gap: 3px; padding: 4px 8px; cursor: pointer; border-radius: 8px;
+    }
+    .nav-btn.active { color: var(--gold); background: rgba(212,175,55,0.12); }
+    .nav-btn span.ico { font-size: 1.15rem; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      z-index: 500; display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--bg-surface); border: 1px solid var(--gold);
+      border-radius: var(--radius); width: 100%; max-width: 440px; padding: 18px;
+      max-height: 90vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+    }
+    .modal h3 { font-family: Georgia, serif; color: var(--gold); }
+    .modal label { font-size: 0.78rem; color: var(--text-muted); display: block; margin-bottom: 3px; }
+    .modal input, .modal select, .modal textarea { width: 100%; }
+  </style>
+</head>
+<body>
+
+  <!-- PIN Lock Screen -->
+  <div id="lock-screen">
+    <div class="logo-badge">
+      <svg width="46" height="46" viewBox="0 0 100 100" fill="none" stroke="#D4AF37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 12 C62 30 62 50 50 74 C38 50 38 30 50 12 Z" fill="#D4AF37" fill-opacity="0.2"/>
+        <path d="M47 72 C28 64 14 50 8 34 C28 38 40 50 47 64 Z" fill="#D4AF37" fill-opacity="0.14"/>
+        <path d="M53 72 C72 64 86 50 92 34 C72 38 60 50 53 64 Z" fill="#D4AF37" fill-opacity="0.14"/>
+        <path d="M50 74 L50 92"/>
+      </svg>
+    </div>
+    <h1>CannAssist UK</h1>
+    <p class="tagline">Medical Terpene &amp; Strain Journal</p>
+    <div class="pin-box">
+      <div id="pin-title" style="font-weight:600; color:var(--gold-soft);">Unlock Your Private Vault</div>
+      <div id="pin-sub" style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">All journal logs &amp; photos stay on this device.</div>
+      <input type="password" id="pin-input" class="pin-input" maxlength="6" inputmode="numeric" placeholder="••••" />
+      <div id="pin-error" class="pin-error"></div>
+      <button class="btn" style="width:100%;" id="pin-submit-btn">Unlock</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <h2>CannAssist UK</h2>
+      <span>Medical Terpene &amp; Strain Journal</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <div class="save-status" id="save-status">● Saved</div>
+      <button class="lock-btn" id="lock-now-btn">Lock</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: UK STRAINS -->
+    <section id="tab-strains" class="tab-panel active">
+      <div class="section-title">UK Medical Strains &amp; Clinic Prices</div>
+      <p class="section-sub">Compare strains, THC/CBD %, dominant terpenes, and typical £/10g clinic pricing. Tap ☆ to add to your Repeat Script list.</p>
+      <div class="disclaimer">
+        <strong>Medical &amp; Pricing Note:</strong> Strain prices are indicative UK formulary guides (£/10g) and change frequently—always verify live stock with your clinic/dispensary and follow your prescribing clinician's advice.
+      </div>
+      <div class="controls">
+        <input type="text" id="strain-search" placeholder="Search strain, terpene, genetics..." style="flex:1; min-width:180px;" />
+        <select id="clinic-filter">
+          <option value="">All UK Clinics</option>
+          <option value="Curaleaf">Curaleaf</option>
+          <option value="Mamedica">Mamedica</option>
+          <option value="Alternaleaf / Montu">Alternaleaf / Montu</option>
+          <option value="CB1 Medical">CB1 Medical</option>
+          <option value="IPS Pharma">IPS Pharma</option>
+        </select>
+        <select id="strain-sort">
+          <option value="name">Sort: Name</option>
+          <option value="priceAsc">Price: Low → High</option>
+          <option value="thcDesc">THC: High → Low</option>
+        </select>
+        <button class="btn" id="add-strain-btn">+ Add Strain</button>
+      </div>
+      <div id="strains-grid" class="grid"></div>
+    </section>
+
+    <!-- TAB 2: JOURNAL & FAVOURITES -->
+    <section id="tab-journal" class="tab-panel">
+      <div class="section-title">My Journal &amp; Repeat Script Favourites</div>
+      <p class="section-sub">Private records of strains you tried, whether they helped, and your go-to list for ordering prescriptions.</p>
+      <div class="card" style="margin-bottom:14px;">
+        <h3 style="color:var(--gold); font-size:1rem;">★ Favourite Strains (Prescription Shortlist)</h3>
+        <div id="favourites-list" style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">No favourites starred yet.</div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="color:var(--gold-soft); font-size:1rem;">Strain Trial Logs</h3>
+        <button class="btn" id="new-log-btn">+ Log Strain Trial</button>
+      </div>
+      <div id="journal-list" class="grid"></div>
+    </section>
+
+    <!-- TAB 3: TERPENES & MATCHER -->
+    <section id="tab-terpenes" class="tab-panel">
+      <div class="section-title">Terpene Encyclopedia &amp; Pattern Matcher</div>
+      <p class="section-sub">Your personal terpene profile is calculated from strains you rated <strong>"Worked Great"</strong> in your journal.</p>
+      <div class="card" style="margin-bottom:16px;">
+        <h3 style="color:var(--gold); font-size:1rem; margin-bottom:8px;">Your Best-Matching Terpenes</h3>
+        <div id="terpene-matches">Log at least one strain rated "Worked Great" to see your personal terpene match chart.</div>
+      </div>
+      <div class="section-title" style="font-size:1.05rem;">Major Cannabis Terpenes Guide</div>
+      <div id="terpenes-guide" class="grid" style="margin-top:8px;"></div>
+    </section>
+
+    <!-- TAB 4: CALENDAR -->
+    <section id="tab-calendar" class="tab-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <div class="section-title" id="cal-month-label">Calendar</div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-outline" id="cal-prev">&larr;</button>
+          <button class="btn-outline" id="cal-next">&rarr;</button>
+        </div>
+      </div>
+      <p class="section-sub">Track the exact dates you tried each strain and for how long.</p>
+      <div class="cal-grid" id="cal-grid"></div>
+    </section>
+
+    <!-- TAB 5: COMMUNITY -->
+    <section id="tab-community" class="tab-panel">
+      <div class="section-title">Community Chat &amp; Shared Batch Notes</div>
+      <p class="section-sub">Swap non-identifying batch notes, trim/aroma updates, and UK clinic stock tips. (Local preview mode — connect Firebase anytime for live multi-user sync.)</p>
+      <div class="chat-box" id="chat-box"></div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="chat-alias" placeholder="Your alias (e.g. CambridgePatient)" style="width:40%;" />
+          <input type="text" id="chat-strain" placeholder="Strain tag (optional)" style="width:60%;" />
+        </div>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="chat-text" placeholder="Share batch notes, clinic stock or chat..." style="flex:1;" />
+          <button class="btn" id="chat-send-btn">Post</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tab-strains"><span class="ico">🌿</span>Strains</button>
+    <button class="nav-btn" data-tab="tab-journal"><span class="ico">📓</span>Journal</button>
+    <button class="nav-btn" data-tab="tab-terpenes"><span class="ico">🧪</span>Terpenes</button>
+    <button class="nav-btn" data-tab="tab-calendar"><span class="ico">📅</span>Calendar</button>
+    <button class="nav-btn" data-tab="tab-community"><span class="ico">💬</span>Community</button>
+  </nav>
+
+  <!-- Add Strain Modal -->
+  <div class="modal-bg" id="strain-modal">
+    <div class="modal">
+      <h3>Add UK Medical Strain</h3>
+      <div><label>Strain Name</label><input id="m-s-name" placeholder="e.g. Sourdough" /></div>
+      <div style="display:flex; gap:8px;">
+        <div style="flex:1;"><label>Type</label><select id="m-s-type"><option>Indica</option><option>Hybrid</option><option>Sativa</option></select></div>
+        <div style="flex:1;"><label>Clinic / Dispensary</label><input id="m-s-clinic" placeholder="e.g. Mamedica" /></div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <div style="flex:1;"><label>THC %</label><input type="number" id="m-s-thc" placeholder="25" /></div>
+        <div style="flex:1;"><label>CBD %</label><input type="number" id="m-s-cbd" placeholder="1" /></div>
+        <div style="flex:1;"><label>Price / 10g (£)</label><input type="number" id="m-s-price" placeholder="85" /></div>
+      </div>
+      <div><label>Genetics</label><input id="m-s-gen" placeholder="e.g. Cake x Sour Diesel" /></div>
+      <div><label>Dominant Terpenes (comma-separated)</label><input id="m-s-terps" placeholder="Myrcene, Caryophyllene, Limonene" /></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:6px;">
+        <button class="btn-outline" onclick="closeModal('strain-modal')">Cancel</button>
+        <button class="btn" id="save-strain-btn">Save Strain</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Log Trial Modal -->
+  <div class="modal-bg" id="log-modal">
+    <div class="modal">
+      <h3>Log Strain Trial</h3>
+      <div><label>Strain</label><select id="m-l-strain"></select></div>
+      <div style="display:flex; gap:8px;">
+        <div style="flex:1;"><label>Start Date</label><input type="date" id="m-l-start" /></div>
+        <div style="flex:1;"><label>End Date</label><input type="date" id="m-l-end" /></div>
+      </div>
+      <div><label>Ailment / Symptom Targeted</label><input id="m-l-ailment" placeholder="e.g. Chronic pain, sleep, anxiety" /></div>
+      <div>
+        <label>How Did You Get On With It?</label>
+        <select id="m-l-rating">
+          <option value="great">Worked Great</option>
+          <option value="ok">Mixed / Okay</option>
+          <option value="bad">Didn't Get On With It</option>
+        </select>
+      </div>
+      <div><label>Effects &amp; Notes</label><textarea id="m-l-notes" rows="3" placeholder="Onset, relief duration, side effects..."></textarea></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:6px;">
+        <button class="btn-outline" onclick="closeModal('log-modal')">Cancel</button>
+        <button class="btn" id="save-log-btn">Save Log</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Service Worker */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    const STORAGE_KEY = 'cannassist_uk_vault_v1';
+    const PIN_KEY = 'cannassist_uk_pin_v1';
+
+    const DEFAULT_STRAINS = [
+      { id: 's1', name: 'Sourdough', type: 'Indica', clinic: 'Mamedica', thc: 29, cbd: 1, price: 85, genetics: 'Cake x Sour Diesel', terpenes: ['Myrcene', 'Caryophyllene', 'Limonene'], photo: null },
+      { id: 's2', name: 'Farm Gas', type: 'Indica', clinic: 'Alternaleaf / Montu', thc: 27, cbd: 1, price: 85, genetics: 'GMO x Sour Diesel', terpenes: ['Caryophyllene', 'Limonene', 'Myrcene'], photo: null },
+      { id: 's3', name: 'LA Kush Cake', type: 'Hybrid', clinic: 'Curaleaf', thc: 25, cbd: 1, price: 80, genetics: 'Wedding Cake x Kush Mints', terpenes: ['Limonene', 'Caryophyllene', 'Linalool'], photo: null },
+      { id: 's4', name: 'Tripoli', type: 'Indica', clinic: 'Curaleaf', thc: 20, cbd: 1, price: 59, genetics: 'Master Kush x White Widow', terpenes: ['Myrcene', 'Pinene', 'Caryophyllene'], photo: null },
+      { id: 's5', name: 'Mac 1 (Miracle Alien Cookies)', type: 'Hybrid', clinic: 'IPS Pharma', thc: 22, cbd: 1, price: 100, genetics: 'Alien Cookies x Starfighter', terpenes: ['Limonene', 'Pinene', 'Caryophyllene'], photo: null },
+      { id: 's6', name: 'Delahaze', type: 'Sativa', clinic: 'Mamedica', thc: 22, cbd: 1, price: 65, genetics: 'Mango Haze x California Lemon Skunk', terpenes: ['Terpinolene', 'Ocimene', 'Limonene'], photo: null },
+      { id: 's7', name: 'Equiposa (Balanced)', type: 'Hybrid', clinic: 'Alternaleaf / Montu', thc: 10, cbd: 10, price: 85, genetics: 'Balanced CBD/THC Cultivar', terpenes: ['Myrcene', 'Pinene', 'Humulene'], photo: null },
+      { id: 's8', name: 'Royal Moby', type: 'Sativa', clinic: 'CB1 Medical', thc: 20, cbd: 1, price: 55, genetics: 'White Widow x Haze', terpenes: ['Terpinolene', 'Myrcene', 'Pinene'], photo: null }
+    ];
+
+    const TERPENES_DATA = [
+      { name: 'Myrcene', aroma: 'Earthy, musky, herbal', boil: '166°C', effects: 'Sedating, muscle relaxation, pain & sleep support' },
+      { name: 'Limonene', aroma: 'Citrus, lemon rind', boil: '176°C', effects: 'Mood uplift, stress relief, daytime focus' },
+      { name: 'Caryophyllene', aroma: 'Peppery, spicy, woody', boil: '130°C', effects: 'Anti-inflammatory, chronic pain, binds to CB2 receptors' },
+      { name: 'Linalool', aroma: 'Lavender, floral', boil: '198°C', effects: 'Calming, anxiety reduction, sleep support' },
+      { name: 'Pinene', aroma: 'Pine needles, fresh', boil: '155°C', effects: 'Alertness, memory retention, bronchodilator' },
+      { name: 'Humulene', aroma: 'Hops, earthy, woody', boil: '106°C', effects: 'Anti-inflammatory, appetite suppressant' },
+      { name: 'Terpinolene', aroma: 'Sweet, herbal, piney', boil: '186°C', effects: 'Uplifting, mild sedative, antioxidant' },
+      { name: 'Ocimene', aroma: 'Sweet, citrus, floral', boil: '100°C', effects: 'Decongestant, energetic, anti-inflammatory' },
+      { name: 'Bisabolol', aroma: 'Chamomile, floral', boil: '153°C', effects: 'Gentle calming, skin/inflammation soothing' },
+      { name: 'Nerolidol', aroma: 'Woody, fresh bark', boil: '122°C', effects: 'Deeply relaxing, sleep aid, calming' }
+    ];
+
+    let state = {
+      strains: DEFAULT_STRAINS,
+      favourites: [],
+      logs: [],
+      chat: [
+        { alias: 'Admin (CannAssist UK)', strain: 'General', time: 'Welcome', text: 'Welcome to the CannAssist UK community board! Share batch notes, aroma/trim impressions, and UK clinic stock tips.' }
+      ]
+    };
+
+    let calDate = new Date();
+    let unlocked = false;
+
+    /* Vault & PIN Lock */
+    function initLockScreen() {
+      const savedPin = localStorage.getItem(PIN_KEY);
+      const title = document.getElementById('pin-title');
+      const sub = document.getElementById('pin-sub');
+      const btn = document.getElementById('pin-submit-btn');
+      if (!savedPin) {
+        title.textContent = 'Create Your Vault PIN';
+        sub.textContent = 'Set a 4–6 digit PIN to lock your journal on this phone.';
+        btn.textContent = 'Set PIN & Enter';
+      } else {
+        title.textContent = 'Unlock Your Private Vault';
+        sub.textContent = 'Enter your PIN to view your logs & favourites.';
+        btn.textContent = 'Unlock';
+      }
+    }
+
+    document.getElementById('pin-submit-btn').addEventListener('click', () => {
+      const val = document.getElementById('pin-input').value.trim();
+      const err = document.getElementById('pin-error');
+      const savedPin = localStorage.getItem(PIN_KEY);
+      if (val.length < 4) { err.textContent = 'Enter at least 4 digits.'; return; }
+      if (!savedPin) {
+        localStorage.setItem(PIN_KEY, btoa(val));
+        unlockApp();
+      } else if (btoa(val) === savedPin) {
+        unlockApp();
+      } else {
+        err.textContent = 'Incorrect PIN. Try again.';
+      }
+    });
+
+    function unlockApp() {
+      unlocked = true;
+      document.getElementById('pin-error').textContent = '';
+      document.getElementById('pin-input').value = '';
+      document.getElementById('lock-screen').style.display = 'none';
+      loadVault();
+      renderAll();
+    }
+
+    document.getElementById('lock-now-btn').addEventListener('click', () => {
+      saveVault('Locking');
+      unlocked = false;
+      document.getElementById('lock-screen').style.display = 'flex';
+      initLockScreen();
+    });
+
+    /* 3-Layer Auto-Save */
+    function loadVault() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {}
+    }
+
+    function saveVault(reason = 'Saved') {
+      if (!unlocked) return;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const now = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+        document.getElementById('save-status').textContent = `● ${reason} ${now}`;
+      } catch (e) {
+        document.getElementById('save-status').textContent = '● Storage full';
+      }
+    }
+
+    setInterval(() => saveVault('Auto-saved'), 180000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') saveVault('Exit-saved');
+    });
+    window.addEventListener('beforeunload', () => saveVault('Exit-saved'));
+
+    /* Navigation */
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+        renderAll();
+      });
+    });
+
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+
+    /* Render Functions */
+    function renderAll() {
+      renderStrains();
+      renderJournal();
+      renderTerpenes();
+      renderCalendar();
+      renderChat();
+    }
+
+    function renderStrains() {
+      const q = document.getElementById('strain-search').value.toLowerCase();
+      const clinic = document.getElementById('clinic-filter').value;
+      const sort = document.getElementById('strain-sort').value;
+      let list = state.strains.filter(s => {
+        const hay = `${s.name} ${s.genetics} ${s.clinic} ${s.terpenes.join(' ')}`.toLowerCase();
+        return hay.includes(q) && (!clinic || s.clinic === clinic);
+      });
+      if (sort === 'name') list.sort((a,b) => a.name.localeCompare(b.name));
+      if (sort === 'priceAsc') list.sort((a,b) => a.price - b.price);
+      if (sort === 'thcDesc') list.sort((a,b) => b.thc - a.thc);
+
+      const grid = document.getElementById('strains-grid');
+      grid.innerHTML = list.map(s => {
+        const isFav = state.favourites.includes(s.id);
+        const typeCls = s.type.toLowerCase();
+        return `
+          <div class="card">
+            <div class="card-img">
+              ${s.photo ? `<img src="${s.photo}" alt="${s.name}" />` : `<span>📷 No batch photo yet</span>`}
+            </div>
+            <div class="card-head">
+              <div>
+                <h3>${s.name}</h3>
+                <div style="font-size:0.76rem; color:var(--text-muted);">${s.genetics}</div>
+              </div>
+              <button class="fav-star ${isFav ? 'active' : ''}" onclick="toggleFav('${s.id}')" title="Favourite">${isFav ? '★' : '☆'}</button>
+            </div>
+            <div class="badges">
+              <span class="badge ${typeCls}">${s.type}</span>
+              <span class="badge">THC ${s.thc}%</span>
+              <span class="badge">CBD ${s.cbd}%</span>
+              <span class="badge">${s.clinic}</span>
+            </div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">Terpenes: <strong style="color:var(--text-main);">${s.terpenes.join(', ')}</strong></div>
+            <div class="price-tag">£${s.price} / 10g</div>
+            <div class="card-actions">
+              <button class="btn-outline" onclick="quickLog('${s.id}')">+ Log Trial</button>
+              <label class="btn-outline" style="cursor:pointer;">
+                📷 Photo
+                <input type="file" accept="image/*" style="display:none;" onchange="uploadPhoto('${s.id}', this)" />
+              </label>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.toggleFav = function(id) {
+      if (state.favourites.includes(id)) {
+        state.favourites = state.favourites.filter(f => f !== id);
+      } else {
+        state.favourites.push(id);
+      }
+      saveVault('Saved');
+      renderAll();
+    };
+
+    window.uploadPhoto = function(id, input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const s = state.strains.find(x => x.id === id);
+        if (s) s.photo = e.target.result;
+        saveVault('Saved');
+        renderStrains();
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.quickLog = function(strainId) {
+      populateStrainSelect();
+      document.getElementById('m-l-strain').value = strainId;
+      document.getElementById('m-l-start').value = new Date().toISOString().split('T')[0];
+      openModal('log-modal');
+    };
+
+    function populateStrainSelect() {
+      const sel = document.getElementById('m-l-strain');
+      sel.innerHTML = state.strains.map(s => `<option value="${s.id}">${s.name} (${s.clinic})</option>`).join('');
+    }
+
+    document.getElementById('strain-search').addEventListener('input', renderStrains);
+    document.getElementById('clinic-filter').addEventListener('change', renderStrains);
+    document.getElementById('strain-sort').addEventListener('change', renderStrains);
+    document.getElementById('add-strain-btn').addEventListener('click', () => openModal('strain-modal'));
+    document.getElementById('new-log-btn').addEventListener('click', () => {
+      populateStrainSelect();
+      document.getElementById('m-l-start').value = new Date().toISOString().split('T')[0];
+      openModal('log-modal');
+    });
+
+    document.getElementById('save-strain-btn').addEventListener('click', () => {
+      const name = document.getElementById('m-s-name').value.trim();
+      if (!name) return;
+      state.strains.unshift({
+        id: 's_' + Date.now(),
+        name,
+        type: document.getElementById('m-s-type').value,
+        clinic: document.getElementById('m-s-clinic').value.trim() || 'Other UK Clinic',
+        thc: Number(document.getElementById('m-s-thc').value) || 20,
+        cbd: Number(document.getElementById('m-s-cbd').value) || 1,
+        price: Number(document.getElementById('m-s-price').value) || 80,
+        genetics: document.getElementById('m-s-gen').value.trim() || 'Unknown genetics',
+        terpenes: document.getElementById('m-s-terps').value.split(',').map(t => t.trim()).filter(Boolean),
+        photo: null
+      });
+      closeModal('strain-modal');
+      saveVault('Saved');
+      renderAll();
+    });
+
+    document.getElementById('save-log-btn').addEventListener('click', () => {
+      state.logs.unshift({
+        id: 'l_' + Date.now(),
+        strainId: document.getElementById('m-l-strain').value,
+        start: document.getElementById('m-l-start').value,
+        end: document.getElementById('m-l-end').value,
+        ailment: document.getElementById('m-l-ailment').value.trim() || 'General',
+        rating: document.getElementById('m-l-rating').value,
+        notes: document.getElementById('m-l-notes').value.trim()
+      });
+      closeModal('log-modal');
+      saveVault('Saved');
+      renderAll();
+    });
+
+    function renderJournal() {
+      const favDiv = document.getElementById('favourites-list');
+      const favs = state.strains.filter(s => state.favourites.includes(s.id));
+      favDiv.innerHTML = favs.length
+        ? favs.map(s => `<div style="padding:5px 0; border-bottom:1px solid var(--gold-dim); display:flex; justify-content:space-between;"><span><strong style="color:var(--gold-soft);">${s.name}</strong> — THC ${s.thc}% • ${s.clinic}</span><span style="color:var(--gold);">£${s.price}/10g</span></div>`).join('')
+        : 'No favourites starred yet. Tap ☆ on any strain card.';
+
+      const listDiv = document.getElementById('journal-list');
+      if (!state.logs.length) {
+        listDiv.innerHTML = '<div style="color:var(--text-muted); font-size:0.86rem;">No strain trials logged yet.</div>';
+        return;
+      }
+      listDiv.innerHTML = state.logs.map(l => {
+        const s = state.strains.find(x => x.id === l.strainId) || { name: 'Unknown Strain', terpenes: [] };
+        const label = l.rating === 'great' ? 'Worked Great' : l.rating === 'ok' ? 'Mixed / Okay' : "Didn't Get On";
+        const color = l.rating === 'great' ? 'var(--good)' : l.rating === 'ok' ? 'var(--warn)' : 'var(--bad)';
+        return `
+          <div class="card">
+            <div class="card-head">
+              <h3>${s.name}</h3>
+              <span style="font-size:0.75rem; font-weight:700; color:${color};">${label}</span>
+            </div>
+            <div style="font-size:0.76rem; color:var(--text-muted);">${l.start}${l.end ? ' → ' + l.end : ''} • For: ${l.ailment}</div>
+            <div style="font-size:0.85rem;">${l.notes || 'No notes recorded.'}</div>
+            <div class="card-actions"><button class="btn-danger" onclick="deleteLog('${l.id}')">Delete</button></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.deleteLog = function(id) {
+      state.logs = state.logs.filter(l => l.id !== id);
+      saveVault('Saved');
+      renderAll();
+    };
+
+    function renderTerpenes() {
+      const counts = {};
+      state.logs.filter(l => l.rating === 'great').forEach(l => {
+        const s = state.strains.find(x => x.id === l.strainId);
+        if (!s) return;
+        s.terpenes.forEach(t => counts[t] = (counts[t] || 0) + 1);
+      });
+      const entries = Object.entries(counts).sort((a,b) => b[1] - a[1]);
+      const matchDiv = document.getElementById('terpene-matches');
+      if (!entries.length) {
+        matchDiv.innerHTML = '<div style="font-size:0.84rem; color:var(--text-muted);">Log at least one strain rated <strong>"Worked Great"</strong> to reveal your best-matching terpenes.</div>';
+      } else {
+        const max = entries[0][1];
+        matchDiv.innerHTML = entries.map(([name, cnt]) => `
+          <div class="bar-row">
+            <div class="bar-label"><span>${name}</span><span>${cnt} matched strain${cnt > 1 ? 's' : ''}</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.round((cnt / max) * 100)}%"></div></div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('terpenes-guide').innerHTML = TERPENES_DATA.map(t => `
+        <div class="card">
+          <div class="card-head">
+            <h3>${t.name}</h3>
+            <span class="badge">${t.boil}</span>
+          </div>
+          <div style="font-size:0.78rem; color:var(--gold-soft);">Aroma: ${t.aroma}</div>
+          <div style="font-size:0.83rem; color:var(--text-muted);">${t.effects}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderCalendar() {
+      const y = calDate.getFullYear();
+      const m = calDate.getMonth();
+      document.getElementById('cal-month-label').textContent = calDate.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+      const firstDay = new Date(y, m, 1).getDay();
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const offset = (firstDay + 6) % 7;
+
+      const grid = document.getElementById('cal-grid');
+      const headers = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d => `<div class="cal-day-name">${d}</div>`).join('');
+      let cells = '';
+      for (let i = 0; i < offset; i++) cells += '<div class="cal-cell empty"></div>';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const matches = state.logs.filter(l => l.start === iso);
+        const dots = matches.map(l => {
+          const s = state.strains.find(x => x.id === l.strainId);
+          return `<span class="cal-dot">${s ? s.name : 'Trial'}</span>`;
+        }).join('');
+        cells += `<div class="cal-cell"><strong>${d}</strong>${dots}</div>`;
+      }
+      grid.innerHTML = headers + cells;
+    }
+
+    document.getElementById('cal-prev').addEventListener('click', () => { calDate.setMonth(calDate.getMonth() - 1); renderCalendar(); });
+    document.getElementById('cal-next').addEventListener('click', () => { calDate.setMonth(calDate.getMonth() + 1); renderCalendar(); });
+
+    function renderChat() {
+      document.getElementById('chat-box').innerHTML = state.chat.map(msg => `
+        <div class="chat-msg">
+          <div class="chat-meta"><span>${msg.alias} ${msg.strain ? '• ' + msg.strain : ''}</span><span>${msg.time}</span></div>
+          <div style="font-size:0.86rem;">${msg.text}</div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('chat-send-btn').addEventListener('click', () => {
+      const text = document.getElementById('chat-text').value.trim();
+      if (!text) return;
+      state.chat.push({
+        alias: document.getElementById('chat-alias').value.trim() || 'UK Patient',
+        strain: document.getElementById('chat-strain').value.trim(),
+        time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+        text
+      });
+      document.getElementById('chat-text').value = '';
+      saveVault('Saved');
+      renderChat();
+    });
+
+    initLockScreen();
+  </script>
+</body>
+</html>
