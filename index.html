@@ -123,7 +123,6 @@
 </head>
 <body>
 
-  <!-- PIN Lock Screen -->
   <div id="lock-screen">
     <div class="logo-badge">
       <svg width="46" height="46" viewBox="0 0 100 100" fill="none" stroke="#D4AF37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
@@ -144,7 +143,6 @@
     </div>
   </div>
 
-  <!-- Header -->
   <header>
     <div class="brand">
       <h2>CannAssist UK</h2>
@@ -157,7 +155,6 @@
   </header>
 
   <main>
-    <!-- TAB 1: UK STRAINS -->
     <section id="tab-strains" class="tab-panel active">
       <div class="section-title">UK Medical Strains Library</div>
       <p class="section-sub">Loaded from <code>strains.json</code> plus any custom strains you add. Tap ☆ for your Repeat Script list.</p>
@@ -184,7 +181,6 @@
       <div id="strains-grid" class="grid"></div>
     </section>
 
-    <!-- TAB 2: JOURNAL & SYNC BACKUP -->
     <section id="tab-journal" class="tab-panel">
       <div class="section-title">My Journal, Favourites &amp; Backup</div>
       <p class="section-sub">Track personal effects, manage your Repeat Script shortlist, or move your vault between laptop &amp; phone.</p>
@@ -209,7 +205,6 @@
       <div id="journal-list" class="grid"></div>
     </section>
 
-    <!-- TAB 3: TERPENES -->
     <section id="tab-terpenes" class="tab-panel">
       <div class="section-title">Terpene Encyclopedia &amp; Pattern Matcher</div>
       <p class="section-sub">Calculated dynamically from strains you rated <strong>"Worked Great"</strong>.</p>
@@ -220,7 +215,6 @@
       <div id="terpenes-guide" class="grid"></div>
     </section>
 
-    <!-- TAB 4: EDUCATION -->
     <section id="tab-education" class="tab-panel">
       <div class="section-title">UK Clinic Education &amp; Administration Guide</div>
       <p class="section-sub">Accurate guidance aligned with UK specialist clinic instructions and legal rules for prescribed CBMPs.</p>
@@ -274,7 +268,6 @@
       </div>
     </section>
 
-    <!-- TAB 5: COMMUNITY -->
     <section id="tab-community" class="tab-panel">
       <div class="section-title">Community Notice Board</div>
       <p class="section-sub">Local preview mode — Step 2 connects Firebase for live multi-user sync, accounts &amp; opt-in Direct Messages with push alerts.</p>
@@ -292,7 +285,6 @@
     </section>
   </main>
 
-  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="tab-strains"><span class="ico">🌿</span>Strains</button>
     <button class="nav-btn" data-tab="tab-journal"><span class="ico">📓</span>Journal</button>
@@ -301,7 +293,6 @@
     <button class="nav-btn" data-tab="tab-community"><span class="ico">💬</span>Community</button>
   </nav>
 
-  <!-- Add Strain Modal -->
   <div class="modal-bg" id="strain-modal">
     <div class="modal">
       <h3>Add UK Medical Strain</h3>
@@ -325,7 +316,6 @@
     </div>
   </div>
 
-  <!-- Log Trial Modal -->
   <div class="modal-bg" id="log-modal">
     <div class="modal">
       <h3>Log Strain Trial</h3>
@@ -383,7 +373,7 @@
 
     async function loadLibrary() {
       try {
-        const res = await fetch('./strains.json');
+        const res = await fetch(`./strains.json?v=${Date.now()}`, { cache: 'no-store' });
         if (res.ok) baseLibrary = await res.json();
       } catch (e) {}
     }
