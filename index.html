@@ -78,8 +78,55 @@
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 12px; }
     .card { background: var(--bg-surface); border: 1px solid var(--gold-dim); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
-    .card-img { width: 100%; height: 130px; border-radius: 10px; object-fit: cover; background: linear-gradient(135deg, #051A15, #115344); display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 0.8rem; overflow: hidden; border: 1px solid var(--gold-dim); }
+    
+    /* Smart Placeholder & Photo Banner */
+    .card-img {
+      width: 100%; height: 132px; border-radius: 10px;
+      background: linear-gradient(135deg, #051A15, #115344);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); font-size: 0.8rem;
+      overflow: hidden; border: 1px solid var(--gold-dim);
+      position: relative;
+    }
     .card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .card-placeholder {
+      width: 100%; height: 100%; padding: 12px 14px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative;
+    }
+    .card-placeholder.type-indica {
+      background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.28), transparent 65%), linear-gradient(135deg, #06211A 0%, #102B27 100%);
+    }
+    .card-placeholder.type-sativa {
+      background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.26), transparent 65%), linear-gradient(135deg, #06211A 0%, #173D2B 100%);
+    }
+    .card-placeholder.type-hybrid {
+      background: radial-gradient(circle at top right, rgba(52, 211, 153, 0.26), transparent 65%), linear-gradient(135deg, #06211A 0%, #0E4234 100%);
+    }
+    .ph-top { display: flex; justify-content: space-between; align-items: center; }
+    .ph-format {
+      font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.8px;
+      color: var(--gold-soft); background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--gold-dim); padding: 2px 8px; border-radius: 999px;
+    }
+    .ph-thc {
+      font-family: Georgia, serif; font-size: 1.05rem; font-weight: 700; color: var(--gold);
+    }
+    .ph-center {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .ph-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(212, 175, 55, 0.12); border: 1px solid var(--gold-dim);
+      display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
+    }
+    .ph-terp { font-size: 0.82rem; font-weight: 600; color: var(--text-main); }
+    .ph-terp-sub { font-size: 0.7rem; color: var(--text-muted); }
+    .ph-bottom {
+      font-size: 0.67rem; color: rgba(169, 194, 185, 0.7);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
     .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .card-head h3 { color: var(--gold-soft); font-size: 1rem; }
     .fav-star { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--text-muted); line-height: 1; }
@@ -350,6 +397,17 @@
     const STORAGE_KEY = 'cannassist_uk_vault_v2';
     const PIN_KEY = 'cannassist_uk_pin_v1';
 
+    const TERPENE_ICONS = {
+      Myrcene: '🌿',
+      Limonene: '🍋',
+      Caryophyllene: '🌶️',
+      Linalool: '🌸',
+      Pinene: '🌲',
+      Humulene: '🌾',
+      Terpinolene: '✨',
+      Ocimene: '🍃'
+    };
+
     const TERPENES_DATA = [
       { name: 'Myrcene', aroma: 'Earthy, musky, herbal', boil: '166°C', effects: 'Sedating, muscle relaxation, pain & sleep support' },
       { name: 'Limonene', aroma: 'Citrus, lemon rind', boil: '176°C', effects: 'Mood uplift, stress relief, daytime focus' },
@@ -370,6 +428,39 @@
       chat: [{ alias: 'Admin (CannAssist UK)', strain: 'General', time: 'Welcome', text: 'Welcome to CannAssist UK! Check the new Education tab for UK clinic guidance.' }]
     };
     let unlocked = false;
+
+    function buildPlaceholderCard(s) {
+      const nameLower = (s.name || '').toLowerCase();
+      let format = 'Flower';
+      let formatIcon = null;
+      if (nameLower.includes('vape cart')) { format = 'Vape Cart'; formatIcon = '💨'; }
+      else if (nameLower.includes('oil')) { format = 'Sublingual Oil'; formatIcon = '💧'; }
+      else if (nameLower.includes('pastille')) { format = 'Pastilles'; formatIcon = '🍬'; }
+
+      const primaryTerp = (s.terpenes && s.terpenes[0]) ? s.terpenes[0] : 'Balanced Profile';
+      const icon = formatIcon || TERPENE_ICONS[primaryTerp] || '🌿';
+      const typeClass = (s.type || 'hybrid').toLowerCase();
+
+      return `
+        <div class="card-placeholder type-${typeClass}">
+          <div class="ph-top">
+            <span class="ph-format">${format} • ${s.type}</span>
+            <span class="ph-thc">${s.thc}% THC</span>
+          </div>
+          <div class="ph-center">
+            <div class="ph-icon">${icon}</div>
+            <div>
+              <div class="ph-terp">${primaryTerp}</div>
+              <div class="ph-terp-sub">Lead Terpene</div>
+            </div>
+          </div>
+          <div class="ph-bottom">
+            <span>${s.brand || 'UK Formulary'}</span>
+            <span>Tap 📷 Photo to add batch pic</span>
+          </div>
+        </div>
+      `;
+    }
 
     async function loadLibrary() {
       try {
@@ -490,7 +581,7 @@
         const effs = (s.effects || []).map(e => `<span class="badge effect">${e}</span>`).join('');
         return `
           <div class="card">
-            <div class="card-img">${photo ? `<img src="${photo}" alt="${s.name}" />` : `<span>📷 No batch photo yet</span>`}</div>
+            <div class="card-img">${photo ? `<img src="${photo}" alt="${s.name}" />` : buildPlaceholderCard(s)}</div>
             <div class="card-head">
               <div>
                 <h3>${s.name}</h3>
