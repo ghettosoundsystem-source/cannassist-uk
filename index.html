@@ -11,6 +11,10 @@
   <meta name="apple-mobile-web-app-title" content="CannAssist UK" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <!-- Firebase Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <style>
     :root {
       --bg-deep: #06211A;
@@ -78,8 +82,7 @@
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 12px; }
     .card { background: var(--bg-surface); border: 1px solid var(--gold-dim); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
-    
-    /* Smart Placeholder & Photo Banner */
+
     .card-img {
       width: 100%; height: 132px; border-radius: 10px;
       background: linear-gradient(135deg, #051A15, #115344);
@@ -109,12 +112,8 @@
       color: var(--gold-soft); background: rgba(0, 0, 0, 0.35);
       border: 1px solid var(--gold-dim); padding: 2px 8px; border-radius: 999px;
     }
-    .ph-thc {
-      font-family: Georgia, serif; font-size: 1.05rem; font-weight: 700; color: var(--gold);
-    }
-    .ph-center {
-      display: flex; align-items: center; gap: 10px;
-    }
+    .ph-thc { font-family: Georgia, serif; font-size: 1.05rem; font-weight: 700; color: var(--gold); }
+    .ph-center { display: flex; align-items: center; gap: 10px; }
     .ph-icon {
       width: 38px; height: 38px; border-radius: 10px;
       background: rgba(212, 175, 55, 0.12); border: 1px solid var(--gold-dim);
@@ -122,10 +121,7 @@
     }
     .ph-terp { font-size: 0.82rem; font-weight: 600; color: var(--text-main); }
     .ph-terp-sub { font-size: 0.7rem; color: var(--text-muted); }
-    .ph-bottom {
-      font-size: 0.67rem; color: rgba(169, 194, 185, 0.7);
-      display: flex; justify-content: space-between; align-items: center;
-    }
+    .ph-bottom { font-size: 0.67rem; color: rgba(169, 194, 185, 0.7); display: flex; justify-content: space-between; align-items: center; }
 
     .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .card-head h3 { color: var(--gold-soft); font-size: 1rem; }
@@ -183,7 +179,7 @@
     <p class="tagline">Medical Terpene &amp; Strain Journal</p>
     <div class="pin-box">
       <div id="pin-title" style="font-weight:600; color:var(--gold-soft);">Unlock Your Private Vault</div>
-      <div id="pin-sub" style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">All journal logs &amp; photos stay on this device until cloud sync is connected.</div>
+      <div id="pin-sub" style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">PIN-locked local storage + optional Firebase cloud sync.</div>
       <input type="password" id="pin-input" class="pin-input" maxlength="6" inputmode="numeric" placeholder="••••" />
       <div id="pin-error" class="pin-error"></div>
       <button class="btn" style="width:100%;" id="pin-submit-btn">Unlock</button>
@@ -316,8 +312,30 @@
     </section>
 
     <section id="tab-community" class="tab-panel">
-      <div class="section-title">Community Notice Board</div>
-      <p class="section-sub">Local preview mode — Step 2 connects Firebase for live multi-user sync, accounts &amp; opt-in Direct Messages with push alerts.</p>
+      <div class="section-title">Live Community Notice Board</div>
+      <p class="section-sub">Sign in with your email to sync your favourites/logs across devices and post live to the UK patient board.</p>
+
+      <!-- Cloud Account & Sync Card -->
+      <div class="card" style="margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <h3 style="color:var(--gold); font-size:0.98rem;">☁ Cloud Account &amp; Live Sync</h3>
+            <div id="fb-auth-status" style="font-size:0.78rem; color:var(--text-muted);">Offline preview mode — sign in to sync live.</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-outline" id="fb-sync-btn" style="display:none;" onclick="manualCloudSync()">Sync Now</button>
+            <button class="btn-danger" id="fb-logout-btn" style="display:none;" onclick="fbSignOut()">Sign Out</button>
+          </div>
+        </div>
+        <div id="fb-login-form" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+          <input type="email" id="fb-email" placeholder="Email address" style="flex:1; min-width:160px;" />
+          <input type="password" id="fb-pass" placeholder="Password (6+ chars)" style="flex:1; min-width:140px;" />
+          <button class="btn" id="fb-signin-btn">Sign In</button>
+          <button class="btn-outline" id="fb-signup-btn">Create Account</button>
+        </div>
+        <div id="fb-auth-msg" style="font-size:0.78rem; color:var(--warn); margin-top:4px;"></div>
+      </div>
+
       <div class="chat-box" id="chat-box"></div>
       <div style="display:flex; flex-direction:column; gap:8px;">
         <div style="display:flex; gap:8px;">
@@ -397,15 +415,136 @@
     const STORAGE_KEY = 'cannassist_uk_vault_v2';
     const PIN_KEY = 'cannassist_uk_pin_v1';
 
+    // Firebase Config (cannassist-f7c9c)
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyC0U-nYCQZEaSrLJkMJIy08O7lAhdylA9M",
+      authDomain: "cannassist-f7c9c.firebaseapp.com",
+      projectId: "cannassist-f7c9c",
+      storageBucket: "cannassist-f7c9c.firebasestorage.app",
+      messagingSenderId: "790007904165",
+      appId: "1:790007904165:web:88651670e47fa0a4471a4c",
+      measurementId: "G-18HX13DD8Y"
+    };
+
+    let fbAuth = null, fbDb = null, unsubChat = null;
+
+    function initFirebase() {
+      if (!window.firebase) return;
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+        fbAuth = firebase.auth();
+        fbDb = firebase.firestore();
+
+        fbAuth.onAuthStateChanged(async (user) => {
+          const statusEl = document.getElementById('fb-auth-status');
+          const formEl = document.getElementById('fb-login-form');
+          const logoutBtn = document.getElementById('fb-logout-btn');
+          const syncBtn = document.getElementById('fb-sync-btn');
+          const msgEl = document.getElementById('fb-auth-msg');
+          msgEl.textContent = '';
+
+          if (user) {
+            statusEl.innerHTML = `● Connected as <strong style="color:var(--good);">${user.email}</strong>`;
+            formEl.style.display = 'none';
+            logoutBtn.style.display = 'inline-block';
+            syncBtn.style.display = 'inline-block';
+            subscribeLiveCommunity();
+            if (unlocked) await syncVaultToCloud(user.uid, true);
+          } else {
+            statusEl.textContent = 'Offline preview mode — sign in to sync live.';
+            formEl.style.display = 'flex';
+            logoutBtn.style.display = 'none';
+            syncBtn.style.display = 'none';
+            if (unsubChat) { unsubChat(); unsubChat = null; }
+          }
+        });
+      } catch (e) {
+        console.warn('Firebase init error:', e);
+      }
+    }
+
+    document.getElementById('fb-signin-btn').addEventListener('click', async () => {
+      const email = document.getElementById('fb-email').value.trim();
+      const pass = document.getElementById('fb-pass').value;
+      const msgEl = document.getElementById('fb-auth-msg');
+      if (!fbAuth || !email || !pass) { msgEl.textContent = 'Enter email and password.'; return; }
+      try {
+        await fbAuth.signInWithEmailAndPassword(email, pass);
+      } catch (e) { msgEl.textContent = e.message; }
+    });
+
+    document.getElementById('fb-signup-btn').addEventListener('click', async () => {
+      const email = document.getElementById('fb-email').value.trim();
+      const pass = document.getElementById('fb-pass').value;
+      const msgEl = document.getElementById('fb-auth-msg');
+      if (!fbAuth || !email || pass.length < 6) { msgEl.textContent = 'Enter a valid email and 6+ char password.'; return; }
+      try {
+        await fbAuth.createUserWithEmailAndPassword(email, pass);
+      } catch (e) { msgEl.textContent = e.message; }
+    });
+
+    window.fbSignOut = () => { if (fbAuth) fbAuth.signOut(); };
+    window.manualCloudSync = async () => {
+      if (fbAuth && fbAuth.currentUser) {
+        await syncVaultToCloud(fbAuth.currentUser.uid, false);
+        saveVault('Cloud synced');
+      }
+    };
+
+    function subscribeLiveCommunity() {
+      if (!fbDb) return;
+      if (unsubChat) unsubChat();
+      unsubChat = fbDb.collection('communityPosts')
+        .orderBy('createdAt', 'desc')
+        .limit(50)
+        .onSnapshot((snap) => {
+          state.chat = snap.docs.reverse().map((d) => {
+            const x = d.data();
+            return {
+              alias: x.alias || 'UK Patient',
+              strain: x.strain || '',
+              time: x.createdAt && x.createdAt.toDate
+                ? x.createdAt.toDate().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+                : 'Live',
+              text: x.text || ''
+            };
+          });
+          renderChat();
+        }, (err) => console.warn('Community listener error:', err));
+    }
+
+    async function syncVaultToCloud(uid, pullIfEmpty) {
+      if (!fbDb || !uid) return;
+      try {
+        const ref = fbDb.collection('users').doc(uid);
+        if (pullIfEmpty) {
+          const snap = await ref.get();
+          if (snap.exists && snap.data().vault) {
+            const cloud = snap.data().vault;
+            if (!state.logs.length && !state.favourites.length) {
+              state.favourites = cloud.favourites || state.favourites;
+              state.logs = cloud.logs || state.logs;
+              state.customStrains = cloud.customStrains || state.customStrains;
+              saveVault('Pulled from cloud');
+              renderAll();
+              return;
+            }
+          }
+        }
+        await ref.set({
+          vault: {
+            favourites: state.favourites,
+            logs: state.logs,
+            customStrains: state.customStrains
+          },
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+      } catch (e) { console.warn('Cloud sync warning:', e); }
+    }
+
     const TERPENE_ICONS = {
-      Myrcene: '🌿',
-      Limonene: '🍋',
-      Caryophyllene: '🌶️',
-      Linalool: '🌸',
-      Pinene: '🌲',
-      Humulene: '🌾',
-      Terpinolene: '✨',
-      Ocimene: '🍃'
+      Myrcene: '🌿', Limonene: '🍋', Caryophyllene: '🌶️', Linalool: '🌸',
+      Pinene: '🌲', Humulene: '🌾', Terpinolene: '✨', Ocimene: '🍃'
     };
 
     const TERPENES_DATA = [
@@ -421,26 +560,20 @@
 
     let baseLibrary = [];
     let state = {
-      customStrains: [],
-      favourites: [],
-      logs: [],
-      photos: {},
-      chat: [{ alias: 'Admin (CannAssist UK)', strain: 'General', time: 'Welcome', text: 'Welcome to CannAssist UK! Check the new Education tab for UK clinic guidance.' }]
+      customStrains: [], favourites: [], logs: [], photos: {},
+      chat: [{ alias: 'Admin (CannAssist UK)', strain: 'General', time: 'Welcome', text: 'Sign in above to view & post to the live community board.' }]
     };
     let unlocked = false;
 
     function buildPlaceholderCard(s) {
       const nameLower = (s.name || '').toLowerCase();
-      let format = 'Flower';
-      let formatIcon = null;
+      let format = 'Flower', formatIcon = null;
       if (nameLower.includes('vape cart')) { format = 'Vape Cart'; formatIcon = '💨'; }
       else if (nameLower.includes('oil')) { format = 'Sublingual Oil'; formatIcon = '💧'; }
       else if (nameLower.includes('pastille')) { format = 'Pastilles'; formatIcon = '🍬'; }
-
       const primaryTerp = (s.terpenes && s.terpenes[0]) ? s.terpenes[0] : 'Balanced Profile';
       const icon = formatIcon || TERPENE_ICONS[primaryTerp] || '🌿';
-      const typeClass = (s.type || 'hybrid').toLowerCase();
-
+      const typeClass = (s.type || 'hybrid').toLowerCase().includes('indica') ? 'indica' : (s.type || '').toLowerCase().includes('sativa') ? 'sativa' : 'hybrid';
       return `
         <div class="card-placeholder type-${typeClass}">
           <div class="ph-top">
@@ -458,8 +591,7 @@
             <span>${s.brand || 'UK Formulary'}</span>
             <span>Tap 📷 Photo to add batch pic</span>
           </div>
-        </div>
-      `;
+        </div>`;
     }
 
     async function loadLibrary() {
@@ -469,9 +601,7 @@
       } catch (e) {}
     }
 
-    function allStrains() {
-      return [...state.customStrains, ...baseLibrary];
-    }
+    function allStrains() { return [...state.customStrains, ...baseLibrary]; }
 
     function initLockScreen() {
       const savedPin = localStorage.getItem(PIN_KEY);
@@ -493,11 +623,11 @@
       loadVault();
       await loadLibrary();
       renderAll();
+      if (fbAuth && fbAuth.currentUser) syncVaultToCloud(fbAuth.currentUser.uid, true);
     });
 
     document.getElementById('lock-now-btn').addEventListener('click', () => {
-      saveVault('Locking');
-      unlocked = false;
+      saveVault('Locking'); unlocked = false;
       document.getElementById('lock-screen').style.display = 'flex';
       initLockScreen();
     });
@@ -511,7 +641,7 @@
           state.favourites = p.favourites || [];
           state.logs = p.logs || [];
           state.photos = p.photos || {};
-          state.chat = p.chat || state.chat;
+          if (p.chat && p.chat.length) state.chat = p.chat;
         }
       } catch (e) {}
     }
@@ -522,6 +652,9 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         const now = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
         document.getElementById('save-status').textContent = `● ${reason} ${now}`;
+        if (fbAuth && fbAuth.currentUser && reason === 'Saved') {
+          syncVaultToCloud(fbAuth.currentUser.uid, false);
+        }
       } catch (e) { document.getElementById('save-status').textContent = '● Storage full'; }
     }
 
@@ -540,10 +673,8 @@
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
       r.onload = (ev) => {
-        try {
-          state = { ...state, ...JSON.parse(ev.target.result) };
-          saveVault('Imported'); renderAll();
-        } catch (err) { alert('Invalid backup file.'); }
+        try { state = { ...state, ...JSON.parse(ev.target.result) }; saveVault('Imported'); renderAll(); }
+        catch (err) { alert('Invalid backup file.'); }
       };
       r.readAsText(f);
     });
@@ -560,7 +691,6 @@
 
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function openModal(id) { document.getElementById(id).classList.add('open'); }
-
     function renderAll() { renderStrains(); renderJournal(); renderTerpenes(); renderChat(); }
 
     function renderStrains() {
@@ -579,6 +709,7 @@
         const isFav = state.favourites.includes(s.id);
         const photo = state.photos[s.id] || s.photo;
         const effs = (s.effects || []).map(e => `<span class="badge effect">${e}</span>`).join('');
+        const typeCls = (s.type || '').toLowerCase().includes('indica') ? 'indica' : (s.type || '').toLowerCase().includes('sativa') ? 'sativa' : 'hybrid';
         return `
           <div class="card">
             <div class="card-img">${photo ? `<img src="${photo}" alt="${s.name}" />` : buildPlaceholderCard(s)}</div>
@@ -590,7 +721,7 @@
               <button class="fav-star ${isFav ? 'active' : ''}" onclick="toggleFav('${s.id}')">${isFav ? '★' : '☆'}</button>
             </div>
             <div class="badges">
-              <span class="badge ${s.type.toLowerCase()}">${s.type}</span>
+              <span class="badge ${typeCls}">${s.type}</span>
               <span class="badge">THC ${s.thc}%</span>
               <span class="badge">CBD ${s.cbd}%</span>
               <span class="badge">${s.clinic}</span>
@@ -700,13 +831,28 @@
       document.getElementById('chat-box').innerHTML = state.chat.map(m => `<div class="chat-msg"><div class="chat-meta"><span>${m.alias} ${m.strain ? '• ' + m.strain : ''}</span><span>${m.time}</span></div><div style="font-size:0.86rem;">${m.text}</div></div>`).join('');
     }
 
-    document.getElementById('chat-send-btn').addEventListener('click', () => {
+    document.getElementById('chat-send-btn').addEventListener('click', async () => {
       const text = document.getElementById('chat-text').value.trim(); if (!text) return;
-      state.chat.push({ alias: document.getElementById('chat-alias').value.trim() || 'UK Patient', strain: document.getElementById('chat-strain').value.trim(), time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), text });
-      document.getElementById('chat-text').value = ''; saveVault('Saved'); renderChat();
+      const alias = document.getElementById('chat-alias').value.trim() || 'UK Patient';
+      const strain = document.getElementById('chat-strain').value.trim();
+
+      if (fbDb && fbAuth && fbAuth.currentUser) {
+        try {
+          await fbDb.collection('communityPosts').add({
+            uid: fbAuth.currentUser.uid,
+            alias, strain, text,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          document.getElementById('chat-text').value = '';
+        } catch (e) { alert('Could not post live: ' + e.message); }
+      } else {
+        state.chat.push({ alias, strain, time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), text });
+        document.getElementById('chat-text').value = ''; saveVault('Saved'); renderChat();
+      }
     });
 
     initLockScreen();
+    initFirebase();
   </script>
 </body>
 </html>
