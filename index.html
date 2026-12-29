@@ -172,16 +172,16 @@
 
     .edu-card h3 { color: var(--gold); margin-bottom: 4px; font-size: 1rem; }
     .edu-card p, .edu-card li { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 4px; }
-    .edu-card ul { padding-left: 18px; }
+    .edu-card ul, .edu-card ol { padding-left: 18px; }
 
     .chat-box { background: var(--bg-input); border: 1px solid var(--gold-dim); border-radius: var(--radius); padding: 12px; max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
     .chat-msg { background: var(--bg-surface); border-left: 3px solid var(--gold); padding: 9px 11px; border-radius: 8px; }
     .chat-meta { font-size: 0.72rem; color: var(--gold-soft); margin-bottom: 3px; display: flex; justify-content: space-between; }
 
     nav.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; background: rgba(10, 56, 45, 0.98); border-top: 1px solid var(--gold-dim); display: flex; justify-content: space-around; padding: 6px 2px; }
-    .nav-btn { background: none; border: none; color: var(--text-muted); font-size: 0.65rem; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 6px; cursor: pointer; border-radius: 8px; }
+    .nav-btn { background: none; border: none; color: var(--text-muted); font-size: 0.62rem; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 5px; cursor: pointer; border-radius: 8px; }
     .nav-btn.active { color: var(--gold); background: rgba(212,175,55,0.12); }
-    .nav-btn span.ico { font-size: 1.1rem; }
+    .nav-btn span.ico { font-size: 1.05rem; }
 
     .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 500; display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-bg.open { display: flex; }
@@ -420,6 +420,61 @@
         </div>
       </div>
     </section>
+
+    <section id="tab-guide" class="tab-panel">
+      <div class="section-title">About CannAssist UK &amp; How to Use</div>
+      <p class="section-sub">A quick walkthrough of what this journal is built for and how to get the most out of it.</p>
+
+      <div class="card edu-card" style="margin-bottom:14px; border-color: var(--gold);">
+        <h3>What CannAssist UK Is For</h3>
+        <p>CannAssist UK is a <strong>private, PIN-locked personal journal</strong> for UK medical cannabis patients. It helps you keep track of which strains, clinics, THC/CBD balances, and terpene profiles actually work for you—so you arrive at follow-up appointments and repeat prescription reviews with clear notes instead of guesswork.</p>
+        <p>It is a digital notebook only: no prescriptions, medical advice, or products are sold or dispensed here.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card edu-card">
+          <h3>1. Browse &amp; Filter Strains</h3>
+          <ul>
+            <li>Search by strain name, clinic, brand, effect, or terpene.</li>
+            <li>Filter by UK clinic or sort by price or THC %.</li>
+            <li>Tap <strong>☆</strong> on any card to add it to your Repeat Script shortlist.</li>
+            <li>Tap <strong>+ Add Strain</strong> to record any strain not yet in the library.</li>
+            <li>Tap <strong>📷 Photo</strong> to attach your own batch picture privately on your device.</li>
+          </ul>
+        </div>
+        <div class="card edu-card">
+          <h3>2. Log Strain Trials</h3>
+          <ul>
+            <li>Tap <strong>+ Log Trial</strong> on any strain card (or inside the Journal tab).</li>
+            <li>Record dates, symptom/ailment, effects, notes, and a rating (<em>Worked Great</em>, <em>Mixed / Okay</em>, or <em>Didn't Get On</em>).</li>
+            <li>Your <strong>★ Favourite Strains</strong> shortlist stays ready at the top of the Journal tab for clinic reviews.</li>
+          </ul>
+        </div>
+        <div class="card edu-card">
+          <h3>3. Spot Your Best Terpenes</h3>
+          <ul>
+            <li>Open the <strong>Terpenes</strong> tab after logging a strain rated <strong>"Worked Great"</strong>.</li>
+            <li>The bar chart automatically tallies the terpenes inside your top-rated strains so you can spot patterns when choosing future repeats.</li>
+          </ul>
+        </div>
+        <div class="card edu-card">
+          <h3>4. Privacy, Backups &amp; Sync</h3>
+          <ul>
+            <li><strong>Local PIN Vault:</strong> Everything saves privately on your device behind your 4–6 digit PIN.</li>
+            <li><strong>Export / Import:</strong> Use the backup buttons in <strong>Journal</strong> to save a <code>.json</code> copy or move your vault between laptop and phone.</li>
+            <li><strong>Optional Cloud Sync:</strong> Sign in on the <strong>Community</strong> tab to sync favourites, logs, and custom strains across devices and post to the UK notice board.</li>
+          </ul>
+        </div>
+        <div class="card edu-card">
+          <h3>5. Install as a Phone App</h3>
+          <ul>
+            <li><strong>Android (Chrome):</strong> Tap the three-dot menu → <em>Add to Home screen</em> / <em>Install app</em>.</li>
+            <li><strong>iPhone (Safari):</strong> Tap the Share icon → <em>Add to Home Screen</em>.</li>
+            <li>Use the <strong>Lock</strong> button in the header whenever you step away from your device.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </main>
 
   <nav class="bottom-nav">
@@ -428,6 +483,7 @@
     <button class="nav-btn" data-tab="tab-terpenes"><span class="ico">🧪</span>Terpenes</button>
     <button class="nav-btn" data-tab="tab-education"><span class="ico">📘</span>Education</button>
     <button class="nav-btn" data-tab="tab-community"><span class="ico">💬</span>Community</button>
+    <button class="nav-btn" data-tab="tab-guide"><span class="ico">❓</span>Guide</button>
   </nav>
 
   <div class="modal-bg" id="strain-modal">
