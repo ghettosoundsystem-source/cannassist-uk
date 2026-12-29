@@ -39,22 +39,41 @@
       min-height: 100vh; padding-bottom: 84px; line-height: 1.45;
     }
 
+    #disclaimer-screen,
     #lock-screen {
       position: fixed; inset: 0; z-index: 9999;
       background: radial-gradient(circle at top, #0E4B3C 0%, var(--bg-deep) 70%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 24px; text-align: center;
     }
+    #lock-screen { z-index: 9990; display: none; }
     .logo-badge {
       width: 78px; height: 78px; border-radius: 22px; border: 2px solid var(--gold);
       background: rgba(10, 56, 45, 0.8); display: flex; align-items: center; justify-content: center;
       margin-bottom: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.4);
     }
-    #lock-screen h1 { font-family: Georgia, serif; color: var(--gold); font-size: 1.9rem; letter-spacing: 1px; }
-    #lock-screen p.tagline { color: var(--text-main); font-size: 0.9rem; margin-bottom: 24px; opacity: 0.9; }
-    .pin-box { background: var(--bg-surface); border: 1px solid var(--gold-dim); border-radius: var(--radius); padding: 22px; width: 100%; max-width: 340px; }
+    .gate-heading { font-family: Georgia, serif; color: var(--gold); font-size: 1.8rem; letter-spacing: 1px; }
+    .tagline { color: var(--text-main); font-size: 0.9rem; margin-bottom: 18px; opacity: 0.9; }
+    .pin-box, .disclaimer-box {
+      background: var(--bg-surface); border: 1px solid var(--gold-dim);
+      border-radius: var(--radius); padding: 22px; width: 100%; max-width: 440px; text-align: left;
+    }
+    .pin-box { max-width: 340px; text-align: center; }
+    .disclaimer-copy {
+      font-size: 0.85rem; color: var(--text-main); background: var(--bg-input);
+      border: 1px solid var(--gold-dim); border-radius: 10px; padding: 14px;
+      max-height: 240px; overflow-y: auto; margin-bottom: 14px;
+    }
+    .disclaimer-copy p { margin-bottom: 10px; color: var(--text-muted); }
+    .disclaimer-copy p:last-child { margin-bottom: 0; }
+    .agree-row {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.83rem; color: var(--gold-soft); margin-bottom: 14px; cursor: pointer;
+    }
+    .agree-row input { width: auto; margin-top: 2px; accent-color: var(--gold); cursor: pointer; }
     .pin-input { width: 100%; text-align: center; font-size: 1.6rem; letter-spacing: 10px; padding: 12px; border-radius: 10px; border: 1px solid var(--gold); background: var(--bg-input); color: var(--gold); margin: 12px 0; }
     .pin-error { color: var(--bad); font-size: 0.85rem; min-height: 20px; margin-bottom: 8px; }
+    .link-btn { background: none; border: none; color: var(--text-muted); text-decoration: underline; font-size: 0.76rem; cursor: pointer; margin-top: 10px; }
 
     header {
       position: sticky; top: 0; z-index: 100;
@@ -84,6 +103,7 @@
     input, select, textarea { background: var(--bg-input); color: var(--text-main); border: 1px solid var(--gold-dim); border-radius: 9px; padding: 9px 11px; font-size: 0.88rem; outline: none; }
     input:focus, select:focus, textarea:focus { border-color: var(--gold); }
     .btn { background: var(--gold); color: #06211A; font-weight: 700; border: none; border-radius: 9px; padding: 9px 14px; font-size: 0.85rem; cursor: pointer; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-outline { background: transparent; color: var(--gold); border: 1px solid var(--gold); border-radius: 9px; padding: 7px 12px; font-size: 0.8rem; cursor: pointer; }
     .btn-danger { background: rgba(248,113,113,0.18); color: var(--bad); border: 1px solid rgba(248,113,113,0.4); border-radius: 8px; padding: 5px 10px; font-size: 0.78rem; cursor: pointer; }
 
@@ -173,6 +193,31 @@
 </head>
 <body>
 
+  <div id="disclaimer-screen">
+    <div class="logo-badge">
+      <svg width="46" height="46" viewBox="0 0 100 100" fill="none" stroke="#D4AF37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 12 C62 30 62 50 50 74 C38 50 38 30 50 12 Z" fill="#D4AF37" fill-opacity="0.2"/>
+        <path d="M47 72 C28 64 14 50 8 34 C28 38 40 50 47 64 Z" fill="#D4AF37" fill-opacity="0.14"/>
+        <path d="M53 72 C72 64 86 50 92 34 C72 38 60 50 53 64 Z" fill="#D4AF37" fill-opacity="0.14"/>
+        <path d="M50 74 L50 92"/>
+      </svg>
+    </div>
+    <h1 class="gate-heading">Medical &amp; Pricing Disclaimer</h1>
+    <p class="tagline">Please confirm before opening CannAssist UK</p>
+    <div class="disclaimer-box">
+      <div class="disclaimer-copy">
+        <p><strong style="color:var(--gold-soft);">Personal Journal Only:</strong> CannAssist UK is a private terpene and strain tracking journal. It does not provide medical advice, diagnosis, or prescribing services, and does not sell or dispense cannabis, CBD, THC, or pharmaceutical products.</p>
+        <p><strong style="color:var(--gold-soft);">Indicative UK Formulary Data:</strong> Prices (£/10g or unit), THC/CBD figures, and clinic listings are indicative guides and change frequently. Always verify live stock, legality, and dosing with your GMC-registered specialist clinician and dispensary.</p>
+        <p><strong style="color:var(--gold-soft);">UK Legal &amp; Safety Rules:</strong> Follow your prescription label. Keep dispensed medication in its original labelled packaging when away from home, and never drive while impaired.</p>
+      </div>
+      <label class="agree-row" for="disclaimer-checkbox">
+        <input type="checkbox" id="disclaimer-checkbox" />
+        <span>I understand CannAssist UK is for personal tracking only and pricing/formulary details must be verified with my clinic.</span>
+      </label>
+      <button class="btn" style="width:100%;" id="disclaimer-agree-btn" disabled>Agree &amp; Continue</button>
+    </div>
+  </div>
+
   <div id="lock-screen">
     <div class="logo-badge">
       <svg width="46" height="46" viewBox="0 0 100 100" fill="none" stroke="#D4AF37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
@@ -182,7 +227,7 @@
         <path d="M50 74 L50 92"/>
       </svg>
     </div>
-    <h1>CannAssist UK</h1>
+    <h1 class="gate-heading">CannAssist UK</h1>
     <p class="tagline">Medical Terpene &amp; Strain Journal</p>
     <div class="pin-box">
       <div id="pin-title" style="font-weight:600; color:var(--gold-soft);">Unlock Your Private Vault</div>
@@ -190,6 +235,7 @@
       <input type="password" id="pin-input" class="pin-input" maxlength="6" inputmode="numeric" placeholder="••••" />
       <div id="pin-error" class="pin-error"></div>
       <button class="btn" style="width:100%;" id="pin-submit-btn">Unlock</button>
+      <button type="button" class="link-btn" id="reopen-disclaimer-btn">Review Medical &amp; Pricing Disclaimer</button>
     </div>
   </div>
 
@@ -199,7 +245,7 @@
       <span>Medical Terpene &amp; Strain Journal</span>
     </div>
     <div style="display:flex; align-items:center; gap:8px;">
-      <a href="https://buy.stripe.com/5kQ14na6p8sQ8azc8M8EM0f" target="_blank" class="header-support-btn">★ Support (£4.99)</a>
+      <a href="https://buy.stripe.com/5kQ14na6p8sQ8azc8M8EM0f" target="_blank" rel="noopener noreferrer" class="header-support-btn">★ Support (£4.99)</a>
       <div class="save-status" id="save-status">● Saved</div>
       <button class="lock-btn" id="lock-now-btn">Lock</button>
     </div>
@@ -235,7 +281,7 @@
     <section id="tab-journal" class="tab-panel">
       <div class="section-title">My Journal, Favourites &amp; Backup</div>
       <p class="section-sub">Track personal effects, manage your Repeat Script shortlist, or move your vault between laptop &amp; phone.</p>
-      
+
       <!-- Support Development Card -->
       <div class="card" style="margin-bottom:14px; background: linear-gradient(135deg, #0A382D 0%, #0D4437 100%); border: 1px solid var(--gold);">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
@@ -247,7 +293,7 @@
               One-off contribution supporting hosting, updates, and independent development.
             </p>
           </div>
-          <a href="https://buy.stripe.com/5kQ14na6p8sQ8azc8M8EM0f" target="_blank" class="btn" style="text-decoration:none; text-align:center; white-space:nowrap;">
+          <a href="https://buy.stripe.com/5kQ14na6p8sQ8azc8M8EM0f" target="_blank" rel="noopener noreferrer" class="btn" style="text-decoration:none; text-align:center; white-space:nowrap;">
             Support (£4.99)
           </a>
         </div>
@@ -440,6 +486,7 @@
 
     const STORAGE_KEY = 'cannassist_uk_vault_v2';
     const PIN_KEY = 'cannassist_uk_pin_v1';
+    const DISCLAIMER_KEY = 'cannassist_uk_disclaimer_v1';
 
     // Firebase Config (cannassist-f7c9c)
     const FIREBASE_CONFIG = {
@@ -590,6 +637,41 @@
       chat: [{ alias: 'Admin (CannAssist UK)', strain: 'General', time: 'Welcome', text: 'Sign in above to view & post to the live community board.' }]
     };
     let unlocked = false;
+
+    function initDisclaimerGate() {
+      const cb = document.getElementById('disclaimer-checkbox');
+      const btn = document.getElementById('disclaimer-agree-btn');
+      const screen = document.getElementById('disclaimer-screen');
+      const lockScreen = document.getElementById('lock-screen');
+      const alreadyAgreed = Boolean(localStorage.getItem(DISCLAIMER_KEY));
+
+      cb.checked = alreadyAgreed;
+      btn.disabled = !alreadyAgreed;
+
+      if (alreadyAgreed) {
+        screen.style.display = 'none';
+        lockScreen.style.display = 'flex';
+      } else {
+        screen.style.display = 'flex';
+        lockScreen.style.display = 'none';
+      }
+
+      cb.addEventListener('change', () => {
+        btn.disabled = !cb.checked;
+      });
+
+      btn.addEventListener('click', () => {
+        if (!cb.checked) return;
+        localStorage.setItem(DISCLAIMER_KEY, JSON.stringify({ agreedAt: new Date().toISOString() }));
+        screen.style.display = 'none';
+        lockScreen.style.display = 'flex';
+      });
+    }
+
+    document.getElementById('reopen-disclaimer-btn').addEventListener('click', () => {
+      document.getElementById('lock-screen').style.display = 'none';
+      document.getElementById('disclaimer-screen').style.display = 'flex';
+    });
 
     function buildPlaceholderCard(s) {
       const nameLower = (s.name || '').toLowerCase();
@@ -879,6 +961,7 @@
       }
     });
 
+    initDisclaimerGate();
     initLockScreen();
     initFirebase();
   </script>
