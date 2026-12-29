@@ -708,7 +708,7 @@
       document.getElementById('strains-grid').innerHTML = list.map(s => {
         const isFav = state.favourites.includes(s.id);
         const tLow = (s.type || '').toLowerCase();
-        const fallbackImg = tLow.includes('indica') ? 'indica.jpeg' : tLow.includes('sativa') ? 'sativa.jpeg' : 'hybrid.jpeg';
+        const fallbackImg = tLow.includes('indica') ? 'indica.jpeg' : tLow.includes('sativa') ? 'hybrid.jpeg' : 'sativa.jpeg';
         const photo = state.photos[s.id] || s.photo || fallbackImg;
         const effs = (s.effects || []).map(e => `<span class="badge effect">${e}</span>`).join('');
         const typeCls = tLow.includes('indica') ? 'indica' : tLow.includes('sativa') ? 'sativa' : 'hybrid';
