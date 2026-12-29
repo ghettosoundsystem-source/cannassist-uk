@@ -66,6 +66,13 @@
     .brand span { font-size: 0.72rem; color: var(--text-muted); display: block; }
     .save-status { font-size: 0.7rem; color: var(--good); background: rgba(0,0,0,0.28); border: 1px solid rgba(74,222,128,0.3); padding: 4px 9px; border-radius: 999px; }
     .lock-btn { background: transparent; border: 1px solid var(--gold-dim); color: var(--gold); padding: 5px 10px; border-radius: 8px; font-size: 0.75rem; cursor: pointer; }
+    .header-support-btn {
+      background: linear-gradient(135deg, var(--gold), #B89328);
+      color: #06211A; text-decoration: none; font-weight: 700;
+      padding: 5px 10px; border-radius: 8px; font-size: 0.75rem;
+      border: 1px solid var(--gold-soft); transition: opacity 0.2s;
+    }
+    .header-support-btn:hover { opacity: 0.9; }
 
     main { max-width: 960px; margin: 0 auto; padding: 16px; }
     .tab-panel { display: none; }
@@ -192,6 +199,7 @@
       <span>Medical Terpene &amp; Strain Journal</span>
     </div>
     <div style="display:flex; align-items:center; gap:8px;">
+      <a href="https://buy.stripe.com/5kQ14na6p8sQ8azc8M8EM0f" target="_blank" class="header-support-btn">★ Support (£4.99)</a>
       <div class="save-status" id="save-status">● Saved</div>
       <button class="lock-btn" id="lock-now-btn">Lock</button>
     </div>
@@ -227,6 +235,24 @@
     <section id="tab-journal" class="tab-panel">
       <div class="section-title">My Journal, Favourites &amp; Backup</div>
       <p class="section-sub">Track personal effects, manage your Repeat Script shortlist, or move your vault between laptop &amp; phone.</p>
+      
+      <!-- Support Development Card -->
+      <div class="card" style="margin-bottom:14px; background: linear-gradient(135deg, #0A382D 0%, #0D4437 100%); border: 1px solid var(--gold);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div style="flex:1; min-width:200px;">
+            <h3 style="color:var(--gold); font-size:1rem; display:flex; align-items:center; gap:6px;">
+              <span>⭐</span> Support CannAssist UK
+            </h3>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:3px;">
+              One-off contribution supporting hosting, updates, and independent development.
+            </p>
+          </div>
+          <a href="https://buy.stripe.com/5kQ14na6p8sQ8azc8M8EM0f" target="_blank" class="btn" style="text-decoration:none; text-align:center; white-space:nowrap;">
+            Support (£4.99)
+          </a>
+        </div>
+      </div>
+
       <div class="card" style="margin-bottom:14px;">
         <h3 style="color:var(--gold); font-size:0.95rem;">Move Vault Between Devices (Backup)</h3>
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;">
