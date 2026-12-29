@@ -84,7 +84,7 @@
     .card { background: var(--bg-surface); border: 1px solid var(--gold-dim); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
 
     .card-img {
-      width: 100%; height: 132px; border-radius: 10px;
+      width: 100%; height: 220px; border-radius: 10px;
       background: linear-gradient(135deg, #051A15, #115344);
       display: flex; align-items: center; justify-content: center;
       color: var(--text-muted); font-size: 0.8rem;
@@ -707,9 +707,11 @@
 
       document.getElementById('strains-grid').innerHTML = list.map(s => {
         const isFav = state.favourites.includes(s.id);
-        const photo = state.photos[s.id] || s.photo;
+        const tLow = (s.type || '').toLowerCase();
+        const fallbackImg = tLow.includes('indica') ? 'indica.jpeg' : tLow.includes('sativa') ? 'sativa.jpeg' : 'hybrid.jpeg';
+        const photo = state.photos[s.id] || s.photo || fallbackImg;
         const effs = (s.effects || []).map(e => `<span class="badge effect">${e}</span>`).join('');
-        const typeCls = (s.type || '').toLowerCase().includes('indica') ? 'indica' : (s.type || '').toLowerCase().includes('sativa') ? 'sativa' : 'hybrid';
+        const typeCls = tLow.includes('indica') ? 'indica' : tLow.includes('sativa') ? 'sativa' : 'hybrid';
         return `
           <div class="card">
             <div class="card-img">${photo ? `<img src="${photo}" alt="${s.name}" />` : buildPlaceholderCard(s)}</div>
