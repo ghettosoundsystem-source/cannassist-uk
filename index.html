@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CannAssist UK — Medical Terpene & Strain Journal</title>
+  <title>CannAssist UK — Medical Terpene &amp; Strain Journal</title>
   <meta name="theme-color" content="#0A382D" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -173,6 +173,7 @@
     .edu-card h3 { color: var(--gold); margin-bottom: 4px; font-size: 1rem; }
     .edu-card p, .edu-card li { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 4px; }
     .edu-card ul, .edu-card ol { padding-left: 18px; }
+    .edu-card a { color: var(--gold-soft); text-decoration: underline; }
 
     .chat-box { background: var(--bg-input); border: 1px solid var(--gold-dim); border-radius: var(--radius); padding: 12px; max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
     .chat-msg { background: var(--bg-surface); border-left: 3px solid var(--gold); padding: 9px 11px; border-radius: 8px; }
@@ -473,6 +474,10 @@
             <li>Use the <strong>Lock</strong> button in the header whenever you step away from your device.</li>
           </ul>
         </div>
+        <div class="card edu-card">
+          <h3>6. Support &amp; Feedback</h3>
+          <p>Spotted a missing strain, broken sync, or display bug? Email <a href="mailto:cannassistuk@gmail.com?subject=CannAssist%20UK%20Support">cannassistuk@gmail.com</a> with your device and a quick note.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -694,6 +699,13 @@
     };
     let unlocked = false;
 
+    function formatPct(val) {
+      if (val === undefined || val === null || val === '') return 'N/A';
+      const str = String(val).trim();
+      if (str.endsWith('%') || str.toLowerCase().endsWith('mg')) return str;
+      return `${str}%`;
+    }
+
     function initDisclaimerGate() {
       const cb = document.getElementById('disclaimer-checkbox');
       const btn = document.getElementById('disclaimer-agree-btn');
@@ -738,11 +750,12 @@
       const primaryTerp = (s.terpenes && s.terpenes[0]) ? s.terpenes[0] : 'Balanced Profile';
       const icon = formatIcon || TERPENE_ICONS[primaryTerp] || '🌿';
       const typeClass = (s.type || 'hybrid').toLowerCase().includes('indica') ? 'indica' : (s.type || '').toLowerCase().includes('sativa') ? 'sativa' : 'hybrid';
+      const thcText = formatPct(s.thc);
       return `
         <div class="card-placeholder type-${typeClass}">
           <div class="ph-top">
             <span class="ph-format">${format} • ${s.type}</span>
-            <span class="ph-thc">${s.thc}% THC</span>
+            <span class="ph-thc">${thcText} THC</span>
           </div>
           <div class="ph-center">
             <div class="ph-icon">${icon}</div>
@@ -866,8 +879,8 @@
         return hay.includes(q) && (!clinic || s.clinic === clinic);
       });
       if (sort === 'name') list.sort((a,b) => a.name.localeCompare(b.name));
-      if (sort === 'priceAsc') list.sort((a,b) => a.price - b.price);
-      if (sort === 'thcDesc') list.sort((a,b) => b.thc - a.thc);
+      if (sort === 'priceAsc') list.sort((a,b) => (parseFloat(a.price) || 0) - (parseFloat(b.price) || 0));
+      if (sort === 'thcDesc') list.sort((a,b) => (parseFloat(b.thc) || 0) - (parseFloat(a.thc) || 0));
 
       document.getElementById('strains-grid').innerHTML = list.map(s => {
         const isFav = state.favourites.includes(s.id);
@@ -876,6 +889,8 @@
         const photo = state.photos[s.id] || s.photo || fallbackImg;
         const effs = (s.effects || []).map(e => `<span class="badge effect">${e}</span>`).join('');
         const typeCls = tLow.includes('indica') ? 'indica' : tLow.includes('sativa') ? 'sativa' : 'hybrid';
+        const thcLabel = formatPct(s.thc);
+        const cbdLabel = formatPct(s.cbd);
         return `
           <div class="card">
             <div class="card-img">${photo ? `<img src="${photo}" alt="${s.name}" />` : buildPlaceholderCard(s)}</div>
@@ -888,13 +903,13 @@
             </div>
             <div class="badges">
               <span class="badge ${typeCls}">${s.type}</span>
-              <span class="badge">THC ${s.thc}%</span>
-              <span class="badge">CBD ${s.cbd}%</span>
+              <span class="badge">THC ${thcLabel}</span>
+              <span class="badge">CBD ${cbdLabel}</span>
               <span class="badge">${s.clinic}</span>
             </div>
             ${effs ? `<div class="badges">${effs}</div>` : ''}
             <div style="font-size:0.77rem; color:var(--text-muted);">Terpenes: <strong style="color:var(--text-main);">${(s.terpenes || []).join(', ')}</strong></div>
-            <div class="price-tag">£${s.price}</div>
+            <div class="price-tag">£${s.price ?? '—'}</div>
             <div class="card-actions">
               <button class="btn-outline" onclick="quickLog('${s.id}')">+ Log Trial</button>
               <label class="btn-outline" style="cursor:pointer;">📷 Photo<input type="file" accept="image/*" style="display:none;" onchange="uploadPhoto('${s.id}', this)" /></label>
@@ -963,7 +978,7 @@
     function renderJournal() {
       const favs = allStrains().filter(s => state.favourites.includes(s.id));
       document.getElementById('favourites-list').innerHTML = favs.length
-        ? favs.map(s => `<div style="padding:5px 0; border-bottom:1px solid var(--gold-dim); display:flex; justify-content:space-between;"><span><strong style="color:var(--gold-soft);">${s.name}</strong> — THC ${s.thc}% • ${s.clinic}</span><span style="color:var(--gold);">£${s.price}</span></div>`).join('')
+        ? favs.map(s => `<div style="padding:5px 0; border-bottom:1px solid var(--gold-dim); display:flex; justify-content:space-between;"><span><strong style="color:var(--gold-soft);">${s.name}</strong> — THC ${formatPct(s.thc)} • ${s.clinic}</span><span style="color:var(--gold);">£${s.price ?? '—'}</span></div>`).join('')
         : 'No favourites starred yet.';
 
       document.getElementById('journal-list').innerHTML = state.logs.length
