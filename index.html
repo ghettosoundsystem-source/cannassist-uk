@@ -1022,10 +1022,9 @@
     }
 
     function renderChat() {
-      const currentUid = (fbAuth && fbAuth.currentUser) ? fbAuth.currentUser.uid : null;
       document.getElementById('chat-box').innerHTML = state.chat.map((m, idx) => {
-        const canModify = currentUid ? (m.uid && m.uid === currentUid) : (m.alias !== 'Admin (CannAssist UK)' || m.time !== 'Welcome');
-        const actions = canModify
+        const isWelcome = m.alias === 'Admin (CannAssist UK)' && m.time === 'Welcome';
+        const actions = !isWelcome
           ? `<div class="chat-actions">
                <button class="chat-act-btn" onclick="editChat(${idx})">Edit</button>
                <button class="chat-act-btn del" onclick="deleteChat(${idx})">Delete</button>
