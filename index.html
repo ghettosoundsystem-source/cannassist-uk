@@ -774,7 +774,13 @@
     async function loadLibrary() {
       try {
         const res = await fetch(`./strains.json?v=${Date.now()}`, { cache: 'no-store' });
-        if (res.ok) baseLibrary = await res.json();
+        if (res.ok) {
+          const data = await res.json();
+          baseLibrary = data.map((s, i) => ({
+            ...s,
+            id: s.id || `s_${i}_${(s.name || 'strain').toLowerCase().replace(/[^a-z0-9]+/g, '_')}`
+          }));
+        }
       } catch (e) {}
     }
 
