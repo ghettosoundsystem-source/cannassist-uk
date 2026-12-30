@@ -177,7 +177,11 @@
 
     .chat-box { background: var(--bg-input); border: 1px solid var(--gold-dim); border-radius: var(--radius); padding: 12px; max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
     .chat-msg { background: var(--bg-surface); border-left: 3px solid var(--gold); padding: 9px 11px; border-radius: 8px; }
-    .chat-meta { font-size: 0.72rem; color: var(--gold-soft); margin-bottom: 3px; display: flex; justify-content: space-between; }
+    .chat-meta { font-size: 0.72rem; color: var(--gold-soft); margin-bottom: 3px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .chat-actions { display: flex; gap: 6px; margin-top: 6px; justify-content: flex-end; }
+    .chat-act-btn { background: transparent; border: 1px solid var(--gold-dim); color: var(--gold-soft); border-radius: 6px; padding: 2px 8px; font-size: 0.68rem; cursor: pointer; }
+    .chat-act-btn:hover { border-color: var(--gold); }
+    .chat-act-btn.del { color: var(--bad); border-color: rgba(248,113,113,0.4); }
 
     nav.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; background: rgba(10, 56, 45, 0.98); border-top: 1px solid var(--gold-dim); display: flex; justify-content: space-around; padding: 6px 2px; }
     .nav-btn { background: none; border: none; color: var(--text-muted); font-size: 0.62rem; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 5px; cursor: pointer; border-radius: 8px; }
@@ -590,6 +594,7 @@
             logoutBtn.style.display = 'none';
             syncBtn.style.display = 'none';
             if (unsubChat) { unsubChat(); unsubChat = null; }
+            renderChat();
           }
         });
       } catch (e) {
@@ -635,6 +640,8 @@
           state.chat = snap.docs.reverse().map((d) => {
             const x = d.data();
             return {
+              id: d.id,
+              uid: x.uid || '',
               alias: x.alias || 'UK Patient',
               strain: x.strain || '',
               time: x.createdAt && x.createdAt.toDate
@@ -1015,8 +1022,64 @@
     }
 
     function renderChat() {
-      document.getElementById('chat-box').innerHTML = state.chat.map(m => `<div class="chat-msg"><div class="chat-meta"><span>${m.alias} ${m.strain ? '• ' + m.strain : ''}</span><span>${m.time}</span></div><div style="font-size:0.86rem;">${m.text}</div></div>`).join('');
+      const currentUid = (fbAuth && fbAuth.currentUser) ? fbAuth.currentUser.uid : null;
+      document.getElementById('chat-box').innerHTML = state.chat.map((m, idx) => {
+        const canModify = currentUid ? (m.uid && m.uid === currentUid) : (m.alias !== 'Admin (CannAssist UK)' || m.time !== 'Welcome');
+        const actions = canModify
+          ? `<div class="chat-actions">
+               <button class="chat-act-btn" onclick="editChat(${idx})">Edit</button>
+               <button class="chat-act-btn del" onclick="deleteChat(${idx})">Delete</button>
+             </div>`
+          : '';
+        return `<div class="chat-msg">
+          <div class="chat-meta">
+            <span>${m.alias} ${m.strain ? '• ' + m.strain : ''}</span>
+            <span>${m.time}</span>
+          </div>
+          <div style="font-size:0.86rem;">${m.text}</div>
+          ${actions}
+        </div>`;
+      }).join('');
     }
+
+    window.editChat = async (idx) => {
+      const m = state.chat[idx];
+      if (!m) return;
+      const updated = prompt('Edit your comment:', m.text);
+      if (updated === null) return;
+      const trimmed = updated.trim();
+      if (!trimmed) return;
+
+      if (fbDb && fbAuth && fbAuth.currentUser && m.id) {
+        try {
+          await fbDb.collection('communityPosts').doc(m.id).update({ text: trimmed });
+        } catch (e) {
+          alert('Could not edit comment: ' + e.message);
+        }
+      } else {
+        state.chat[idx].text = trimmed;
+        saveVault('Saved');
+        renderChat();
+      }
+    };
+
+    window.deleteChat = async (idx) => {
+      const m = state.chat[idx];
+      if (!m) return;
+      if (!confirm('Delete this comment?')) return;
+
+      if (fbDb && fbAuth && fbAuth.currentUser && m.id) {
+        try {
+          await fbDb.collection('communityPosts').doc(m.id).delete();
+        } catch (e) {
+          alert('Could not delete comment: ' + e.message);
+        }
+      } else {
+        state.chat.splice(idx, 1);
+        saveVault('Saved');
+        renderChat();
+      }
+    };
 
     document.getElementById('chat-send-btn').addEventListener('click', async () => {
       const text = document.getElementById('chat-text').value.trim(); if (!text) return;
