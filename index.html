@@ -327,7 +327,7 @@
 
     <section id="tab-terpenes" class="tab-panel">
       <div class="section-title">Terpene Encyclopedia &amp; Pattern Matcher</div>
-      <p class="section-sub">Calculated dynamically from strains you rated <strong>"Worked Great"</strong>.</p>
+      <p class="section-sub">Complete guide to major &amp; minor cannabis terpenes, plus your personal chart calculated from strains rated <strong>"Worked Great"</strong>.</p>
       <div class="card" style="margin-bottom:16px;">
         <h3 style="color:var(--gold); font-size:1rem; margin-bottom:8px;">Your Best-Matching Terpenes</h3>
         <div id="terpene-matches">Log at least one strain rated "Worked Great" to see your terpene match chart.</div>
@@ -509,7 +509,7 @@
         <div style="flex:1;"><label>Price (£)</label><input type="number" id="m-s-price" placeholder="85" /></div>
       </div>
       <div><label>Genetics / Format</label><input id="m-s-gen" placeholder="e.g. Cake x Sour Diesel" /></div>
-      <div><label>Terpenes (comma-separated)</label><input id="m-s-terps" placeholder="Myrcene, Caryophyllene" /></div>
+      <div><label>Terpenes (comma-separated)</label><input id="m-s-terps" placeholder="Myrcene, Caryophyllene, Bisabolol" /></div>
       <div><label>Personal Effects Found (comma-separated)</label><input id="m-s-effects" placeholder="Calm, Pain Relief, Focus" /></div>
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:6px;">
         <button class="btn-outline" onclick="closeModal('strain-modal')">Cancel</button>
@@ -685,18 +685,41 @@
 
     const TERPENE_ICONS = {
       Myrcene: '🌿', Limonene: '🍋', Caryophyllene: '🌶️', Linalool: '🌸',
-      Pinene: '🌲', Humulene: '🌾', Terpinolene: '✨', Ocimene: '🍃'
+      Pinene: '🌲', Humulene: '🌾', Terpinolene: '✨', Ocimene: '🍃',
+      Bisabolol: '🌼', Nerolidol: '🍂', Geraniol: '🌹', Farnesene: '🍏',
+      Guaiol: '🌳', Camphene: '🪵', Carene: '🌲', Eucalyptol: '❄️',
+      Borneol: '🍃', Valencene: '🍊', 'Caryophyllene Oxide': '🧂',
+      Phytol: '🌱', Terpinene: '🍋', Phellandrene: '🌿', Sabinene: '🌰',
+      Pulegone: '🌱', Cedrene: '🌲', Eudesmol: '🪵'
     };
 
     const TERPENES_DATA = [
-      { name: 'Myrcene', aroma: 'Earthy, musky, herbal', boil: '166°C', effects: 'Sedating, muscle relaxation, pain & sleep support' },
-      { name: 'Limonene', aroma: 'Citrus, lemon rind', boil: '176°C', effects: 'Mood uplift, stress relief, daytime focus' },
-      { name: 'Caryophyllene', aroma: 'Peppery, spicy, woody', boil: '130°C', effects: 'Anti-inflammatory, chronic pain, CB2 binding' },
-      { name: 'Linalool', aroma: 'Lavender, floral', boil: '198°C', effects: 'Calming, anxiety reduction, sleep support' },
-      { name: 'Pinene', aroma: 'Pine needles, fresh', boil: '155°C', effects: 'Alertness, memory retention, bronchodilator' },
-      { name: 'Humulene', aroma: 'Hops, earthy, woody', boil: '106°C', effects: 'Anti-inflammatory, appetite control' },
-      { name: 'Terpinolene', aroma: 'Sweet, herbal, piney', boil: '186°C', effects: 'Uplifting, mild sedative, antioxidant' },
-      { name: 'Ocimene', aroma: 'Sweet, citrus, floral', boil: '100°C', effects: 'Decongestant, energetic, anti-inflammatory' }
+      { name: 'Myrcene', aroma: 'Earthy, musky, herbal, mango', boil: '166°C', effects: 'Sedating, muscle relaxation, pain & sleep support' },
+      { name: 'Limonene', aroma: 'Citrus, lemon & orange rind', boil: '176°C', effects: 'Mood uplift, stress relief, daytime focus' },
+      { name: 'Caryophyllene', aroma: 'Peppery, spicy, woody, clove', boil: '130–256°C', effects: 'Anti-inflammatory, chronic pain, direct CB2 receptor binding' },
+      { name: 'Linalool', aroma: 'Lavender, floral, bergamot', boil: '198°C', effects: 'Calming, anxiety reduction, sleep support' },
+      { name: 'Pinene', aroma: 'Pine needles, rosemary, fresh wood', boil: '155–166°C', effects: 'Alertness, memory retention, bronchodilator (α & β-Pinene)' },
+      { name: 'Humulene', aroma: 'Hops, earthy, woody, sage', boil: '106–198°C', effects: 'Anti-inflammatory, appetite suppression' },
+      { name: 'Terpinolene', aroma: 'Sweet, herbal, piney, lilac', boil: '185°C', effects: 'Uplifting, mild sedative, antioxidant' },
+      { name: 'Ocimene', aroma: 'Sweet, citrus, floral, tropical herb', boil: '100°C', effects: 'Decongestant, energetic, anti-inflammatory' },
+      { name: 'Bisabolol', aroma: 'Chamomile, floral, sweet honey', boil: '153°C', effects: 'Soothing, anti-inflammatory, analgesic, skin-calming' },
+      { name: 'Nerolidol', aroma: 'Woody, fresh bark, citrus-floral', boil: '276°C', effects: 'Sedative, anxiety relief, antioxidant, skin permeation' },
+      { name: 'Geraniol', aroma: 'Rose, geranium, sweet fruity floral', boil: '230°C', effects: 'Neuroprotective, antioxidant, pain & mood support' },
+      { name: 'Farnesene', aroma: 'Green apple, sweet, woody, ginger', boil: '260°C', effects: 'Calming, muscle relaxation, mood regulation' },
+      { name: 'Guaiol', aroma: 'Piney, woody, cypress, floral', boil: '92°C', effects: 'Anti-inflammatory, antimicrobial, respiratory support' },
+      { name: 'Camphene', aroma: 'Damp earth, fir needles, camphor', boil: '159°C', effects: 'Antioxidant, soothing, cardiovascular support' },
+      { name: 'Carene (Delta-3)', aroma: 'Sweet, earthy, cedar, pungent pine', boil: '171°C', effects: 'Focus, memory support, anti-inflammatory, bone health' },
+      { name: 'Eucalyptol', aroma: 'Minty, cool, eucalyptus, camphor', boil: '176°C', effects: 'Refreshing, alertness, respiratory & inflammation relief' },
+      { name: 'Borneol', aroma: 'Woodsy, balsam fir, minty camphor', boil: '213°C', effects: 'Fatigue & stress relief, calming, analgesic' },
+      { name: 'Valencene', aroma: 'Sweet orange, grapefruit, woody citrus', boil: '123°C', effects: 'Uplifting, anti-inflammatory, mood boost' },
+      { name: 'Caryophyllene Oxide', aroma: 'Dry, spicy-sweet, clove, basil', boil: '280°C', effects: 'Oxidized caryophyllene; antifungal, CB2 binding, calming' },
+      { name: 'Phytol', aroma: 'Grassy, subtle floral, balsamic', boil: '204°C', effects: 'Relaxing, anti-anxiety, sleep & inflammation support' },
+      { name: 'Terpinene (α & γ)', aroma: 'Smoky pine, lime, tropical herbs', boil: '173–183°C', effects: 'Antioxidant, anti-inflammatory, THC synergy' },
+      { name: 'Phellandrene', aroma: 'Citrus, peppermint, dill', boil: '171°C', effects: 'Energizing, uplifting, digestive & antimicrobial' },
+      { name: 'Sabinene', aroma: 'Spicy, woody, oak, nutmeg', boil: '163–202°C', effects: 'Anti-inflammatory, antioxidant, digestive support' },
+      { name: 'Pulegone', aroma: 'Resinous, minty, camphor', boil: '224°C', effects: 'Calming, sedative, anxiety & pain relief' },
+      { name: 'Cedrene', aroma: 'Aged cedar wood, mild sweet lemon', boil: '262°C', effects: 'Anti-inflammatory, pain relief, antimicrobial' },
+      { name: 'Eudesmol', aroma: 'Woody-sweet, cypress, valerian', boil: '301°C', effects: 'Antioxidant, appetite support, digestive calm' }
     ];
 
     let baseLibrary = [];
