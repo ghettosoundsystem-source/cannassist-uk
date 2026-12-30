@@ -7,7 +7,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Uplifting", "Social", "Daytime"],
-    "terpenes": ["Limonene", "Myrcene", "Caryophyllene"],
+    "terpenes": ["Limonene", "Myrcene", "Caryophyllene", "Linalool"],
     "notes": "Montu order: £60/10g (with free Boveda)."
   },
   {
@@ -29,7 +29,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Daytime", "Balanced", "Mood Boost"],
-    "terpenes": ["Myrcene", "Limonene", "Beta-Caryophyllene"],
+    "terpenes": ["Myrcene", "Limonene", "Caryophyllene", "Ocimene"],
     "notes": "Montu order: £65/10g (with free Boveda)."
   },
   {
@@ -51,7 +51,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Calming", "Mood Boost"],
-    "terpenes": ["Caryophyllene", "Limonene", "Myrcene"],
+    "terpenes": ["Caryophyllene", "Limonene", "Myrcene", "Humulene", "Linalool"],
     "notes": "Montu order: £69/10g (Irradiated, with free Boveda)."
   },
   {
@@ -62,7 +62,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Uplifting", "Alert", "Daytime"],
-    "terpenes": ["Terpinolene", "Limonene", "Myrcene"],
+    "terpenes": ["Terpinolene", "Limonene", "Myrcene", "Ocimene", "Pinene"],
     "notes": "Montu order: £60/10g."
   },
   {
@@ -84,7 +84,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Potent", "Evening", "Relaxing"],
-    "terpenes": ["Myrcene", "Limonene", "Beta-Caryophyllene"],
+    "terpenes": ["Myrcene", "Limonene", "Caryophyllene", "Humulene", "Linalool"],
     "notes": "Montu order: £65/10g (with free Boveda)."
   },
   {
@@ -117,7 +117,7 @@
     "cbd": "0.1%",
     "clinic": "All UK Clinics",
     "effects": ["Uplifting", "Daytime", "Mood Boost"],
-    "terpenes": ["Caryophyllene", "Limonene", "Myrcene"],
+    "terpenes": ["Caryophyllene", "Limonene", "Myrcene", "Pinene"],
     "notes": "Mexican landrace cultivar."
   },
   {
@@ -128,7 +128,7 @@
     "cbd": "15%",
     "clinic": "Curaleaf",
     "effects": ["Clear-Headed", "Low Anxiety"],
-    "terpenes": ["Myrcene", "Pinene", "Caryophyllene"],
+    "terpenes": ["Myrcene", "Pinene", "Caryophyllene", "Guaiol", "Bisabolol"],
     "notes": "Cannatonic phenotype."
   },
   {
@@ -150,7 +150,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Relaxing", "Evening"],
-    "terpenes": ["Myrcene", "Limonene", "Caryophyllene"],
+    "terpenes": ["Myrcene", "Limonene", "Caryophyllene", "Linalool"],
     "notes": "Non-irradiated smalls (~£5.00/g indicative)."
   },
   {
@@ -161,7 +161,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Curaleaf",
     "effects": ["Energising", "Focus", "Daytime"],
-    "terpenes": ["Terpinolene", "Myrcene", "Pinene"],
+    "terpenes": ["Terpinolene", "Myrcene", "Pinene", "Ocimene", "Caryophyllene"],
     "notes": "Sativa-dominant, gamma-irradiated (~£5.50/g indicative)."
   },
   {
@@ -172,7 +172,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Calming", "Evening"],
-    "terpenes": ["Caryophyllene", "Limonene", "Linalool"],
+    "terpenes": ["Caryophyllene", "Limonene", "Linalool", "Myrcene", "Humulene"],
     "notes": "Beta-irradiated (~£5.50/g indicative)."
   },
   {
@@ -183,7 +183,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Balanced", "Mood Boost"],
-    "terpenes": ["Caryophyllene", "Limonene", "Myrcene"],
+    "terpenes": ["Caryophyllene", "Limonene", "Myrcene", "Humulene", "Linalool"],
     "notes": "Beta-irradiated smalls (~£5.50/g indicative)."
   },
   {
@@ -194,7 +194,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Balanced", "Creative", "Euphoric"],
-    "terpenes": ["Limonene", "Caryophyllene", "Pinene"],
+    "terpenes": ["Limonene", "Caryophyllene", "Pinene", "Bisabolol", "Humulene"],
     "notes": "Non-irradiated (~£5.75/g indicative)."
   },
   {
@@ -205,7 +205,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Sedating", "Nighttime", "Pain Relief"],
-    "terpenes": ["Myrcene", "Caryophyllene", "Limonene"],
+    "terpenes": ["Myrcene", "Caryophyllene", "Limonene", "Humulene", "Pinene"],
     "notes": "Indica-dominant, gamma-irradiated (~£5.90/g indicative)."
   },
   {
@@ -216,7 +216,7 @@
     "cbd": "7%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Gentle", "Balanced", "Low Anxiety"],
-    "terpenes": ["Myrcene", "Pinene", "Caryophyllene"],
+    "terpenes": ["Myrcene", "Pinene", "Caryophyllene", "Guaiol"],
     "notes": "Balanced 1:1, beta-irradiated (E-Beam) (~£5.90/g indicative)."
   },
   {
@@ -227,7 +227,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Curaleaf",
     "effects": ["Relaxing", "Balanced"],
-    "terpenes": ["Caryophyllene", "Limonene", "Myrcene"],
+    "terpenes": ["Caryophyllene", "Limonene", "Myrcene", "Humulene", "Linalool"],
     "notes": "Gamma-irradiated (~£5.95/g indicative)."
   },
   {
@@ -238,7 +238,7 @@
     "cbd": "<1%",
     "clinic": "Alternaleaf / IPS",
     "effects": ["Balanced", "Daytime"],
-    "terpenes": ["Myrcene", "Limonene", "Caryophyllene"],
+    "terpenes": ["Myrcene", "Limonene", "Caryophyllene", "Terpinolene"],
     "notes": "Beta-irradiated (~£5.95/g indicative)."
   },
   {
@@ -249,7 +249,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Balanced", "Mood Boost"],
-    "terpenes": ["Caryophyllene", "Limonene", "Myrcene"],
+    "terpenes": ["Caryophyllene", "Limonene", "Myrcene", "Linalool"],
     "notes": "Gamma-irradiated (~£6.00/g indicative)."
   },
   {
@@ -260,7 +260,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Uplifting", "Daytime", "Focus"],
-    "terpenes": ["Limonene", "Caryophyllene", "Linalool"],
+    "terpenes": ["Limonene", "Caryophyllene", "Linalool", "Valencene"],
     "notes": "Sativa-dominant, gamma-irradiated (~£6.00/g indicative)."
   },
   {
@@ -271,7 +271,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Cantourage",
     "effects": ["Creative", "Balanced", "Mood Boost"],
-    "terpenes": ["Limonene", "Caryophyllene", "Pinene"],
+    "terpenes": ["Limonene", "Caryophyllene", "Pinene", "Bisabolol", "Humulene"],
     "notes": "Non-irradiated (~£6.50/g indicative)."
   },
   {
@@ -282,7 +282,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Potent", "Balanced", "Relaxing"],
-    "terpenes": ["Limonene", "Caryophyllene", "Pinene"],
+    "terpenes": ["Limonene", "Caryophyllene", "Pinene", "Bisabolol", "Linalool"],
     "notes": "Non-irradiated (~£6.50/g indicative)."
   },
   {
@@ -293,7 +293,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Relaxing", "Calming", "Evening"],
-    "terpenes": ["Caryophyllene", "Limonene", "Linalool"],
+    "terpenes": ["Caryophyllene", "Limonene", "Linalool", "Humulene"],
     "notes": "Beta-irradiated (~£6.50/g indicative)."
   },
   {
@@ -304,7 +304,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Heavy Relaxation", "Evening", "Sleep"],
-    "terpenes": ["Myrcene", "Caryophyllene", "Limonene"],
+    "terpenes": ["Myrcene", "Caryophyllene", "Limonene", "Nerolidol", "Linalool"],
     "notes": "Beta-irradiated (~£6.50/g indicative)."
   },
   {
@@ -315,7 +315,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Potent", "Relaxing"],
-    "terpenes": ["Caryophyllene", "Limonene", "Myrcene"],
+    "terpenes": ["Caryophyllene", "Limonene", "Myrcene", "Humulene"],
     "notes": "Gamma-irradiated (~£6.90/g indicative)."
   },
   {
@@ -326,7 +326,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Deep Relaxation", "Nighttime"],
-    "terpenes": ["Myrcene", "Caryophyllene", "Limonene"],
+    "terpenes": ["Myrcene", "Caryophyllene", "Limonene", "Humulene"],
     "notes": "Beta-irradiated (~£6.90/g indicative)."
   },
   {
@@ -337,7 +337,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Evening", "Relaxing"],
-    "terpenes": ["Myrcene", "Limonene", "Beta-Caryophyllene"],
+    "terpenes": ["Myrcene", "Limonene", "Caryophyllene", "Humulene"],
     "notes": "Gamma-irradiated (~£5.50/g indicative)."
   },
   {
@@ -348,7 +348,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Evening", "Sedating"],
-    "terpenes": ["Myrcene", "Beta-Caryophyllene", "Farnesene"],
+    "terpenes": ["Myrcene", "Caryophyllene", "Farnesene", "Humulene"],
     "notes": "Beta-irradiated (~£5.90/g indicative)."
   },
   {
@@ -359,7 +359,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Evening", "Balanced"],
-    "terpenes": ["Myrcene", "Limonene", "Beta-Caryophyllene"],
+    "terpenes": ["Myrcene", "Limonene", "Caryophyllene", "Linalool"],
     "notes": "Gamma-irradiated (~£6.50/g indicative)."
   },
   {
@@ -370,7 +370,7 @@
     "cbd": "0.1%",
     "clinic": "All UK Clinics",
     "effects": ["Balanced", "Mood Boost"],
-    "terpenes": ["Myrcene", "Beta-Caryophyllene", "Pinene"],
+    "terpenes": ["Myrcene", "Caryophyllene", "Pinene", "Ocimene", "Farnesene"],
     "notes": "Non-irradiated (~£6.50/g indicative)."
   },
   {
@@ -381,7 +381,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Relaxing", "Daytime"],
-    "terpenes": ["Myrcene", "Limonene", "Beta-Caryophyllene"],
+    "terpenes": ["Myrcene", "Limonene", "Caryophyllene", "Humulene"],
     "notes": "Gamma-irradiated (~£6.50/g indicative)."
   },
   {
@@ -392,7 +392,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Daytime", "Balanced"],
-    "terpenes": ["Myrcene", "Limonene", "Beta-Caryophyllene"],
+    "terpenes": ["Myrcene", "Limonene", "Caryophyllene", "Linalool"],
     "notes": "Gamma-irradiated (~£5.00/g indicative)."
   },
   {
@@ -403,7 +403,7 @@
     "cbd": "0.1%",
     "clinic": "All UK Clinics",
     "effects": ["Energising", "Daytime"],
-    "terpenes": ["Terpinolene", "Myrcene", "Limonene"],
+    "terpenes": ["Terpinolene", "Myrcene", "Limonene", "Ocimene", "Pinene"],
     "notes": "Beta-irradiated (~£5.90/g indicative)."
   },
   {
@@ -414,7 +414,7 @@
     "cbd": "0.1%",
     "clinic": "All UK Clinics",
     "effects": ["Balanced", "Calming"],
-    "terpenes": ["Beta-Caryophyllene", "Limonene", "Linalool"],
+    "terpenes": ["Caryophyllene", "Limonene", "Linalool", "Humulene"],
     "notes": "Beta-irradiated (~£5.95/g indicative)."
   },
   {
@@ -425,7 +425,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Daytime", "Balanced"],
-    "terpenes": ["Myrcene", "Limonene", "Beta-Caryophyllene"],
+    "terpenes": ["Myrcene", "Limonene", "Caryophyllene", "Linalool"],
     "notes": "Gamma-irradiated (~£6.00/g indicative)."
   },
   {
@@ -436,7 +436,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Uplifting", "Daytime"],
-    "terpenes": ["Caryophyllene", "Limonene", "Ocimene"],
+    "terpenes": ["Caryophyllene", "Limonene", "Ocimene", "Pinene"],
     "notes": "Non-irradiated (~£6.00/g indicative)."
   },
   {
@@ -447,7 +447,7 @@
     "cbd": "0.1%",
     "clinic": "All UK Clinics",
     "effects": ["Balanced", "Relaxing"],
-    "terpenes": ["d-Limonene", "beta-Caryophyllene", "beta-Myrcene"],
+    "terpenes": ["Limonene", "Caryophyllene", "Myrcene", "Humulene", "Linalool"],
     "notes": "Beta-irradiated E-Beam (~£6.50/g indicative)."
   },
   {
@@ -458,7 +458,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Calming", "Daytime"],
-    "terpenes": ["Myrcene", "Limonene", "Beta-Caryophyllene"],
+    "terpenes": ["Myrcene", "Limonene", "Caryophyllene", "Linalool"],
     "notes": "Gamma-irradiated (~£6.50/g indicative)."
   },
   {
@@ -469,7 +469,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Relaxing", "Evening"],
-    "terpenes": ["Myrcene", "Limonene", "Beta-Caryophyllene"],
+    "terpenes": ["Myrcene", "Limonene", "Caryophyllene", "Ocimene"],
     "notes": "Gamma-irradiated (~£6.90/g indicative)."
   },
   {
@@ -480,7 +480,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Relaxing", "Daytime"],
-    "terpenes": ["Myrcene", "Limonene", "Linalool"],
+    "terpenes": ["Myrcene", "Limonene", "Linalool", "Caryophyllene"],
     "notes": "Non-irradiated (~£6.90/g indicative)."
   },
   {
@@ -491,7 +491,7 @@
     "cbd": "0.05%",
     "clinic": "All UK Clinics",
     "effects": ["Energising", "Daytime"],
-    "terpenes": ["Terpinolene", "Limonene", "Caryophyllene"],
+    "terpenes": ["Terpinolene", "Limonene", "Caryophyllene", "Myrcene"],
     "notes": "Non-irradiated (~£7.00/g indicative)."
   },
   {
@@ -502,7 +502,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Relaxing", "Balanced", "Evening"],
-    "terpenes": ["Limonene", "Caryophyllene", "Myrcene"],
+    "terpenes": ["Limonene", "Caryophyllene", "Myrcene", "Humulene"],
     "notes": "Indica-dominant, beta-irradiated (~£7.50/g indicative)."
   },
   {
@@ -513,7 +513,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Relaxing", "Evening", "Sleep"],
-    "terpenes": ["Caryophyllene", "Limonene", "Myrcene"],
+    "terpenes": ["Caryophyllene", "Limonene", "Myrcene", "Humulene", "Linalool"],
     "notes": "E-Beam irradiated (~£7.50/g indicative)."
   },
   {
@@ -524,7 +524,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Uplifting", "Balanced", "Mood Boost"],
-    "terpenes": ["Limonene", "Caryophyllene", "Myrcene"],
+    "terpenes": ["Limonene", "Caryophyllene", "Myrcene", "Valencene"],
     "notes": "E-Beam irradiated (~£7.50/g indicative)."
   },
   {
@@ -535,7 +535,7 @@
     "cbd": "0.1%",
     "clinic": "Alternaleaf / Montu",
     "effects": ["Very Potent", "Nighttime", "Sleep"],
-    "terpenes": ["Caryophyllene", "Limonene", "Myrcene"],
+    "terpenes": ["Caryophyllene", "Limonene", "Myrcene", "Humulene", "Linalool"],
     "notes": "High THC, E-Beam irradiated (~£7.50/g indicative)."
   }
 ]
